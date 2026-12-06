@@ -355,11 +355,11 @@ function applyYoutubeCosmetics(view) {
   if (!isYoutubeHost(pageHost)) return;
   const enabled = adBlockEnabled && !isExceptedSite(pageHost);
   const rules = [];
-  if (enabled && (youtubeAdBlocking || youtubeSponsoredBlocking)) rules.push('ytd-promoted-sparkles-web-renderer,ytd-promoted-video-renderer,ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer,ytd-display-ad-renderer,ytd-action-companion-ad-renderer,ytd-banner-promo-renderer,ytd-statement-banner-renderer,#masthead-ad');
+  if (enabled && (youtubeAdBlocking || youtubeSponsoredBlocking)) rules.push('ytd-promoted-sparkles-web-renderer,ytd-promoted-video-renderer,ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer,ytd-display-ad-renderer,ytd-action-companion-ad-renderer,ytd-banner-promo-renderer,ytd-statement-banner-renderer,#masthead-ad,#player-ads,.ytp-ad-module');
   if (enabled && (youtubeAdBlocking || youtubeOverlayBlocking)) rules.push('.ytp-ad-overlay-container,.ytp-ad-overlay-slot,.ytp-ad-text-overlay,.ytp-ad-preview-container');
   const css = rules.length ? `${rules.join(',')} { display:none !important; }` : '';
   const runAdSkip = enabled && youtubeAdBlocking;
-  const script = `(()=>{const active=${runAdSkip};let s=document.getElementById('nova-youtube-ad-style');if(!s){s=document.createElement('style');s.id='nova-youtube-ad-style';(document.head||document.documentElement).appendChild(s)}s.textContent=${JSON.stringify(css)};if(window.__novaYoutubeAdSkipTimer){clearInterval(window.__novaYoutubeAdSkipTimer);window.__novaYoutubeAdSkipTimer=0}if(!active)return;const skip=()=>{const player=document.querySelector('#movie_player.ad-showing,#movie_player.ad-interrupting');if(!player)return;const button=player.querySelector('.ytp-ad-skip-button-modern:not([disabled]),.ytp-skip-ad-button:not([disabled]),.ytp-ad-skip-button:not([disabled])');if(button&&button.getAttribute('aria-disabled')!=='true'){button.click();return}const close=player.querySelector('.ytp-ad-overlay-close-button');if(close)close.click()};skip();window.__novaYoutubeAdSkipTimer=setInterval(skip,450)})()`;
+  const script = `(()=>{const active=${runAdSkip};let style=document.getElementById('nova-youtube-ad-style');if(!style){style=document.createElement('style');style.id='nova-youtube-ad-style';(document.head||document.documentElement).appendChild(style)}style.textContent=${JSON.stringify(css)};if(window.__novaYoutubeAdSkipTimer){clearInterval(window.__novaYoutubeAdSkipTimer);window.__novaYoutubeAdSkipTimer=0}if(window.__novaYoutubeAdObserver){window.__novaYoutubeAdObserver.disconnect();window.__novaYoutubeAdObserver=null}if(!active)return;let lastCheck=0;const trySkip=()=>{const now=performance.now();if(now-lastCheck<120)return;lastCheck=now;const buttons=document.querySelectorAll('#movie_player .ytp-ad-skip-button-modern,#movie_player .ytp-skip-ad-button,#movie_player .ytp-ad-skip-button,.ytp-ad-skip-button-modern,.ytp-skip-ad-button,.ytp-ad-skip-button');for(const button of buttons){const rect=button.getBoundingClientRect();const disabled=button.disabled||button.getAttribute('aria-disabled')==='true';if(!disabled&&rect.width>0&&rect.height>0){button.click();return}}const close=document.querySelector('#movie_player.ad-showing .ytp-ad-overlay-close-button,#movie_player.ad-interrupting .ytp-ad-overlay-close-button');if(close&&close.getBoundingClientRect().width>0)close.click()};trySkip();window.__novaYoutubeAdSkipTimer=setInterval(trySkip,500);window.__novaYoutubeAdObserver=new MutationObserver(trySkip);window.__novaYoutubeAdObserver.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','disabled','aria-disabled']})})()`;
   view.webContents.executeJavaScript(script).catch(() => {});
 }
 
@@ -946,6 +946,7 @@ function makeTab(url = null) {
     if (activeControlPanel && details.type === 'mouseDown') closeControlPanel();
   });
   view.webContents.on('did-start-loading', () => { record.loading = true; record.error = ''; sendState(); });
+  view.webContents.on('dom-ready', () => applyYoutubeCosmetics(view));
   view.webContents.on('did-stop-loading', () => {
     record.loading = false;
     record.url = record.hasNavigated ? view.webContents.getURL() : '';
@@ -964,7 +965,7 @@ function makeTab(url = null) {
   });
   view.webContents.on('page-title-updated', (_event, title) => { record.title = title; updateHistoryTitle(view.webContents.getURL(), record.title); sendState(); });
   view.webContents.on('did-navigate', (_event, target) => { record.url = target; recordHistory(target, record.title); sendState(); });
-  view.webContents.on('did-navigate-in-page', (_event, target) => { record.url = target; recordHistory(target, record.title); sendState(); });
+  view.webContents.on('did-navigate-in-page', (_event, target) => { record.url = target; recordHistory(target, record.title); applyYoutubeCosmetics(view); sendState(); });
   view.webContents.on('enter-html-full-screen', () => {
     record.htmlFullscreen = true;
     if (activeControlPanel) closeControlPanel();
