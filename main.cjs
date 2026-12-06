@@ -516,7 +516,7 @@ function configureUpdater() {
       updateStatus('error');
     });
     checkForUpdates();
-    const updateCheckTimer = setInterval(checkForUpdates, 4 * 60 * 60 * 1000);
+    const updateCheckTimer = setInterval(checkForUpdates, 15 * 60 * 1000);
     updateCheckTimer.unref?.();
   } catch (error) {
     console.error('NOVA BETA updater configuration:', error);
