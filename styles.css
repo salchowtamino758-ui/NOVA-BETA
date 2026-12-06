@@ -218,3 +218,26 @@ body.has-custom-wallpaper .custom-wallpaper-overlay{display:block}
 body.profile-required .owner-panel:not([hidden]){position:fixed!important;z-index:20000!important;left:50%!important;right:auto!important;top:50%!important;transform:translate(-50%,-50%)!important;animation:none!important;max-height:85vh;overflow:auto}
 .profile-mark img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 
+
+/* NOVA BETA profile and panel finish */
+.floating-panel{animation:nova-panel-enter .2s cubic-bezier(.2,.8,.2,1) both;border-color:rgba(var(--accent-rgb),.17);background:linear-gradient(155deg,rgba(29,30,39,.99),rgba(18,19,25,.99))}
+.rail-button,.icon-button,.profile-button,.tab,.quick-links button,.theme-card,.wallpaper-card,.appearance-option{transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.rail-button:hover{transform:translateX(1px)}
+.tab.active{box-shadow:inset 0 1px rgba(255,255,255,.055),0 8px 22px rgba(0,0,0,.14)}
+.profile-gate:not([hidden]) .profile-card{animation:nova-profile-enter .46s cubic-bezier(.16,1,.3,1) both}
+.profile-mark{animation:nova-logo-float 4s ease-in-out infinite}
+.profile-mark img{filter:drop-shadow(0 5px 16px rgba(var(--accent-rgb),.28))}
+.profile-card.login-error{animation:nova-login-reject .34s ease}
+.password-entry{display:flex;align-items:center;gap:6px;min-width:0}
+.password-entry input{min-width:0;flex:1}
+.password-reveal{height:34px;flex:none;padding:0 9px;border:1px solid rgba(var(--accent-rgb),.2);border-radius:calc(var(--ui-roundness)*.62);background:rgba(var(--accent-rgb),.08);color:#cfcbd7;font-size:9px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.password-reveal:hover{border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.16);color:#fff}
+.password-reveal:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.profile-submit{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.profile-submit:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.07);box-shadow:0 8px 22px rgba(var(--accent-rgb),.17)}
+.profile-submit:active:not(:disabled){transform:translateY(0) scale(.99)}
+@keyframes nova-panel-enter{from{opacity:0;transform:translateY(-5px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nova-profile-enter{from{opacity:0;transform:translateY(14px) scale(.97);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes nova-logo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes nova-login-reject{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.floating-panel,.profile-gate:not([hidden]) .profile-card,.profile-mark{animation:none!important}.rail-button,.icon-button,.profile-button,.tab,.quick-links button,.theme-card,.wallpaper-card,.appearance-option,.password-reveal,.profile-submit{transition:none!important}}
