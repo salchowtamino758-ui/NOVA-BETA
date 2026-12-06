@@ -27,8 +27,11 @@ let historyKey = null;
 let historySalt = null;
 let historyEntries = [];
 let updater = null;
+let updaterCheckPromise = null;
 let notifiedUpdateVersion = '';
 let currentUpdateStatus = { state: 'idle' };
+let failedProfileLogins = 0;
+let profileLoginLockUntil = 0;
 let adBlockEnabled = true;
 let adBlockedCount = 0;
 let popupProtection = true;
@@ -330,16 +333,6 @@ function isYoutubeUrl(value) {
   try { return isYoutubeHost(new URL(value).hostname.toLowerCase()); } catch { return false; }
 }
 
-function shouldBypassForYoutube(details) {
-  const siteHost = requestSiteHost(details);
-  if (isYoutubeHost(siteHost)) return true;
-  try {
-    const host = new URL(details.url).hostname.toLowerCase();
-    if (isYoutubeHost(host) && ['mainFrame', 'subFrame'].includes(details.resourceType)) return true;
-    return youtubeMediaDomains.some(domain => hostMatches(host, domain)) && isYoutubeHost(siteHost);
-  } catch { return false; }
-}
-
 function publishFilterState() {
   if (win && !win.isDestroyed()) win.webContents.send('browser:adblock-filter-state', filterState);
 }
@@ -360,7 +353,6 @@ function countBlockedRequest(siteHost = '') {
 
 function fallbackFilter(details, callback) {
   if (!adBlockEnabled) return callback({});
-  if (shouldBypassForYoutube(details)) return callback({});
   const siteHost = requestSiteHost(details);
   if (isExceptedSite(siteHost)) return callback({});
   try {
@@ -380,13 +372,10 @@ function activateFilterBlocker(blocker, ses) {
   ses.webRequest.onBeforeRequest(null);
   const originalOnBeforeRequest = blocker.onBeforeRequest.bind(blocker);
   const originalCosmeticFilters = blocker.onInjectCosmeticFilters.bind(blocker);
-  blocker.onInjectCosmeticFilters = async (event, url, backgroundMessage) => {
-    if (isYoutubeUrl(url)) return;
-    return originalCosmeticFilters(event, url, backgroundMessage);
-  };
+  blocker.onInjectCosmeticFilters = (event, url, backgroundMessage) =>
+    originalCosmeticFilters(event, url, backgroundMessage);
   blocker.onBeforeRequest = (details, callback) => {
     if (!adBlockEnabled) return callback({});
-    if (shouldBypassForYoutube(details)) return callback({});
     const siteHost = requestSiteHost(details);
     if (isExceptedSite(siteHost)) return callback({});
     originalOnBeforeRequest(details, response => {
@@ -478,6 +467,19 @@ async function configureAdBlock(ses) {
 function updateStatus(state, details = {}) {
   currentUpdateStatus = { state, ...details };
   if (win && !win.isDestroyed()) win.webContents.send('browser:update', currentUpdateStatus);
+  if (controlsView && !controlsView.webContents.isDestroyed()) controlsView.webContents.send('browser:update', currentUpdateStatus);
+}
+
+function checkForUpdates() {
+  if (!updater) return Promise.resolve({ error: 'Updateprüfung ist in dieser Version nicht verfügbar.' });
+  if (currentUpdateStatus.state === 'ready') return Promise.resolve({ state: 'ready', version: currentUpdateStatus.version });
+  if (updaterCheckPromise) return updaterCheckPromise;
+  updaterCheckPromise = updater.checkForUpdates().catch(error => {
+    console.error('NOVA BETA updater:', error);
+    updateStatus('error', { message: error.message || 'Updateprüfung fehlgeschlagen.' });
+    return { error: error.message || 'Updateprüfung fehlgeschlagen.' };
+  }).finally(() => { updaterCheckPromise = null; });
+  return updaterCheckPromise;
 }
 
 function configureUpdater() {
@@ -508,10 +510,6 @@ function configureUpdater() {
       }
     });
     updater.on('error', error => {
-      console.error('NOVA BETA updater:', error);
-      updateStatus('error');
-    });
-    const checkForUpdates = () => updater.checkForUpdates().catch(error => {
       console.error('NOVA BETA updater:', error);
       updateStatus('error');
     });
@@ -1117,7 +1115,19 @@ ipcMain.handle('browser:profile-login', (event, password) => {
   if (!savedProfile) return { error: 'Erstelle zuerst ein Profil.' };
   if (savedProfile.banned) return { error: 'Dieses lokale Profil wurde vom Owner gesperrt.' };
   if (activeProfile) return { ok: true, state: profileState() };
-  if (!passwordMatches(savedProfile, password)) return { error: 'Das Passwort ist falsch.' };
+  const waitSeconds = Math.ceil((profileLoginLockUntil - Date.now()) / 1000);
+  if (waitSeconds > 0) return { error: `Zu viele Fehlversuche. Versuche es in ${waitSeconds} Sekunden erneut.` };
+  if (!passwordMatches(savedProfile, password)) {
+    failedProfileLogins += 1;
+    if (failedProfileLogins >= 5) {
+      failedProfileLogins = 0;
+      profileLoginLockUntil = Date.now() + 30_000;
+      return { error: 'Zu viele Fehlversuche. Die Anmeldung ist 30 Sekunden gesperrt.' };
+    }
+    return { error: 'Das Passwort ist falsch.' };
+  }
+  failedProfileLogins = 0;
+  profileLoginLockUntil = 0;
   openProfileSession();
   return { ok: true, state: profileState() };
 });
@@ -1226,6 +1236,12 @@ ipcMain.handle('browser:install-update', () => {
   return true;
 });
 ipcMain.handle('browser:update-state', () => currentUpdateStatus);
+ipcMain.handle('browser:check-updates', async event => {
+  if (!isBrowserChromeSender(event)) return { error: 'Updateprüfung ist nur in der Browseroberfläche verfügbar.' };
+  if (!updater) return { error: 'Die Updateprüfung ist in dieser Version nicht verfügbar.' };
+  if (['checking', 'downloading'].includes(currentUpdateStatus.state)) return { state: currentUpdateStatus.state, busy: true };
+  return checkForUpdates();
+});
 ipcMain.handle('browser:fullscreen', () => setFullscreen(!win?.isFullScreen()));
 ipcMain.handle('browser:window-close', (event) => {
   if (!isBrowserChromeSender(event) || !win || win.isDestroyed()) return false;
