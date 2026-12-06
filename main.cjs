@@ -337,7 +337,11 @@ function isYoutubeAdRequest(details) {
   try {
     const url = new URL(details.url);
     return isYoutubeHost(url.hostname.toLowerCase())
-      && /\\/(?:pagead\\/|ptracking(?:\\/|$)|api\\/stats\\/ads(?:[/?]|$))/i.test(url.pathname);
+    const requestPath = url.pathname.toLowerCase();
+    return isYoutubeHost(url.hostname.toLowerCase())
+      && (requestPath.startsWith('/pagead/')
+        || requestPath.startsWith('/ptracking')
+        || requestPath.startsWith('/api/stats/ads'));
   } catch { return false; }
 }
 
