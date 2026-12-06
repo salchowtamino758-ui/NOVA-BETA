@@ -1,4 +1,4 @@
-# NOVA BETA 0.6.0
+# NOVA BETA 0.6.1
 
 Windows desktop browser based on Electron. Messaging and Discord chat have been removed. Browser profiles and the Owner Panel ban are local to one PC.
 
