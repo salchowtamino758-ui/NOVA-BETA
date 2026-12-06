@@ -42,6 +42,7 @@ contextBridge.exposeInMainWorld('browserAPI', {
   onAdBlockSettingsUpdate: (callback) => ipcRenderer.on('browser:adblock-settings-update', (_event, prefs) => callback(prefs)),
   onUpdateStatus: (callback) => ipcRenderer.on('browser:update', (_event, status) => callback(status)),
   getUpdateStatus: () => ipcRenderer.invoke('browser:update-state'),
+  checkForUpdates: () => ipcRenderer.invoke('browser:check-updates'),
   onAdBlockCount: (callback) => ipcRenderer.on('browser:adblock-count', (_event, counts) => callback(counts)),
   onAdBlockFilterState: (callback) => ipcRenderer.on('browser:adblock-filter-state', (_event, state) => callback(state)),
   getAdBlockState: (host) => ipcRenderer.invoke('browser:adblock-state', host),
