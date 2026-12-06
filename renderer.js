@@ -442,15 +442,20 @@ function renderPerformanceStats(stats) {
   }
   const cpu = document.getElementById('perfCpu');
   cpu.textContent = Number.isFinite(stats.cpuPercent) ? `${stats.cpuPercent}%` : '…';
+  document.getElementById('perfCpuMeter').style.width = `${Math.max(0, Math.min(100, Number(stats.cpuPercent) || 0))}%`;
   document.getElementById('perfMemory').textContent = `${formatMemory(stats.memoryUsedMb)} / ${formatMemory(stats.memoryTotalMb)}`;
   document.getElementById('perfMemoryDetail').textContent = `${stats.memoryPercent}% belegt`;
+  document.getElementById('perfMemoryMeter').style.width = `${Math.max(0, Math.min(100, Number(stats.memoryPercent) || 0))}%`;
   const gpu = stats.gpu || {};
   document.getElementById('perfGpu').textContent = Number.isFinite(gpu.utilization) ? `${gpu.utilization}%` : '--';
   document.getElementById('perfGpuDetail').textContent = Number.isFinite(gpu.temperatureC) ? `${gpu.temperatureC}°C · GPU-Temperatur` : 'GPU-Auslastung';
+  document.getElementById('perfGpuMeter').style.width = `${Math.max(0, Math.min(100, Number(gpu.utilization) || 0))}%`;
   document.getElementById('perfVram').textContent = Number.isFinite(gpu.memoryUsedMb) && Number.isFinite(gpu.memoryTotalMb)
     ? `${(gpu.memoryUsedMb / 1024).toFixed(1)} / ${(gpu.memoryTotalMb / 1024).toFixed(1)} GB`
     : '--';
   document.getElementById('perfVramDetail').textContent = 'Grafikspeicher belegt / gesamt';
+  const vramPercent = Number.isFinite(gpu.memoryUsedMb) && gpu.memoryTotalMb > 0 ? gpu.memoryUsedMb / gpu.memoryTotalMb * 100 : 0;
+  document.getElementById('perfVramMeter').style.width = `${Math.max(0, Math.min(100, vramPercent))}%`;
   document.getElementById('perfGpuName').textContent = gpu.name || 'Grafikkartenname nicht verfügbar';
   const processes = Array.isArray(stats.processes) ? stats.processes : [];
   const picked = processes.find(process => String(process.pid) === selectedGamePid);
@@ -660,6 +665,13 @@ function applyDesignPrefs(syncMain = true) {
   wallpaperImage.hidden = !designPrefs.wallpaperImage;
   if (designPrefs.wallpaperImage) wallpaperImage.src = designPrefs.wallpaperImage;
   else wallpaperImage.removeAttribute('src');
+  const wallpaperPreview = document.getElementById('customWallpaperPreview');
+  const wallpaperPreviewImage = document.getElementById('customWallpaperPreviewImage');
+  wallpaperPreview.hidden = !designPrefs.wallpaperImage;
+  if (designPrefs.wallpaperImage) {
+    wallpaperPreviewImage.src = designPrefs.wallpaperImage;
+    document.getElementById('customWallpaperPreviewName').textContent = designPrefs.wallpaperImageName || 'Hintergrundbild';
+  } else wallpaperPreviewImage.removeAttribute('src');
   document.body.classList.toggle('has-custom-wallpaper', Boolean(designPrefs.wallpaperImage));
   document.body.classList.toggle('no-glow', !designPrefs.glow);
   document.body.classList.toggle('quiet-motion', designPrefs.calmMotion);

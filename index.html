@@ -94,7 +94,7 @@
             </div>
           </div>
         </div>
-        <footer class="welcome-footer"><span><b>NOVA BETA</b> <i>·</i> VERSION 0.8.1</span><span>WEB-SUCHE MIT GOOGLE</span></footer>
+        <footer class="welcome-footer"><span><b>NOVA BETA</b> <i>·</i> VERSION 0.8.2</span><span>WEB-SUCHE MIT GOOGLE</span></footer>
       </section>
       <section class="floating-panel" id="modPanel" hidden>
         <div class="panel-heading"><div><small>DEIN BROWSER · DEIN STIL</small><h2>Gestalte deinen Raum</h2></div><button class="close-panel" data-close="modPanel">×</button></div>
@@ -116,6 +116,7 @@
         <div class="custom-wallpaper-controls"><button id="chooseWallpaper" class="custom-wallpaper-button" type="button">＋ Eigenes Bild auswählen</button><button id="removeWallpaper" class="custom-wallpaper-remove" type="button" hidden>Bild entfernen</button></div>
         <div class="roundness-control"><label for="uiRoundnessSlider"><span><b>Ecken abrunden</b><small>Tabs, Leisten und Karten</small></span><output id="uiRoundnessValue">14 px</output></label><input id="uiRoundnessSlider" type="range" min="0" max="24" step="1" value="14"></div>
         <small id="wallpaperImageStatus" class="wallpaper-image-status">JPG, PNG oder WebP · wird nur auf diesem Gerät gespeichert</small>
+        <div id="customWallpaperPreview" class="wallpaper-preview" hidden><img id="customWallpaperPreviewImage" alt="Vorschau des ausgewählten Hintergrundbilds"><span><b>Dein Bild</b><small id="customWallpaperPreviewName">Hintergrundbild</small></span><i>✓</i></div>
         <div class="customizer-divider"><span>OBERFLÄCHE & STARTSEITE</span></div>
         <div class="appearance-options">
           <label class="appearance-option"><span><b>Leuchteffekte</b><small>Farbglanz und Hover-Effekte</small></span><span class="switch"><input id="toggleGlow" type="checkbox" checked><span></span></span></label>
@@ -199,10 +200,10 @@
         <div class="panel-heading"><div><small>LIVE-ÜBERSICHT</small><h2>Spiel & PC-Leistung</h2></div><button class="close-panel" data-close="gameStatsPanel" aria-label="Schließen">×</button></div>
         <p>Werte werden lokal auf diesem PC gemessen und alle paar Sekunden aktualisiert.</p>
         <div class="stats-tiles">
-          <article class="stats-tile"><small>CPU GESAMT</small><b id="perfCpu">--</b><span>Auslastung</span></article>
-          <article class="stats-tile"><small>ARBEITSSPEICHER</small><b id="perfMemory">--</b><span id="perfMemoryDetail">Belegt</span></article>
-          <article class="stats-tile"><small>GPU</small><b id="perfGpu">--</b><span id="perfGpuDetail">Auslastung</span></article>
-          <article class="stats-tile"><small>GRAFIKSPEICHER</small><b id="perfVram">--</b><span id="perfVramDetail">Belegt</span></article>
+          <article class="stats-tile"><small>CPU GESAMT</small><b id="perfCpu">--</b><span>Auslastung</span><div class="stats-meter"><i id="perfCpuMeter"></i></div></article>
+          <article class="stats-tile"><small>ARBEITSSPEICHER</small><b id="perfMemory">--</b><span id="perfMemoryDetail">Belegt</span><div class="stats-meter"><i id="perfMemoryMeter"></i></div></article>
+          <article class="stats-tile"><small>GPU</small><b id="perfGpu">--</b><span id="perfGpuDetail">Auslastung</span><div class="stats-meter"><i id="perfGpuMeter"></i></div></article>
+          <article class="stats-tile"><small>GRAFIKSPEICHER</small><b id="perfVram">--</b><span id="perfVramDetail">Belegt / gesamt</span><div class="stats-meter"><i id="perfVramMeter"></i></div></article>
         </div>
         <div class="perf-gpu-name" id="perfGpuName">Grafikkarte wird ermittelt …</div>
         <div class="game-current-card"><small>SPIELPROZESS</small><b id="currentGameName">Kein Spiel ausgewählt</b><span id="currentGameDetail">Wähle ein laufendes Fenster aus der Liste.</span></div>
