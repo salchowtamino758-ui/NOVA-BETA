@@ -82,6 +82,8 @@ function renderAppearance() {
   } else document.body.style.removeProperty('--accent-rgb');
   $('customAccent').value = appearancePrefs.accent || themeColors[appearancePrefs.theme];
   $('accentPreview').style.background = appearancePrefs.accent || themeColors[appearancePrefs.theme];
+  const themeNames = { red: 'Rot', violet: 'Neon Violett', cyan: 'Arctic Cyan', ember: 'Ember' };
+  $('designPreviewTheme').textContent = appearancePrefs.accent ? 'Eigene Farbe' : (themeNames[appearancePrefs.theme] || 'Dein Design');
   document.querySelectorAll('.theme-card').forEach(card => card.classList.toggle('active', card.dataset.theme === appearancePrefs.theme));
   document.querySelectorAll('.wallpaper-card').forEach(card => card.classList.toggle('active', !appearancePrefs.wallpaperImage && card.dataset.wallpaper === appearancePrefs.wallpaper));
   $('chooseWallpaper').classList.toggle('is-active', Boolean(appearancePrefs.wallpaperImage));
