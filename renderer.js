@@ -866,11 +866,27 @@ document.getElementById('profileLoginForm').addEventListener('submit', async eve
   try {
     const result = await window.browserAPI.loginProfile(input.value);
     input.value = '';
-    if (result?.error) { status.textContent = result.error; return; }
+    if (result?.error) {
+      status.textContent = result.error;
+      const card = document.querySelector('.profile-card');
+      card.classList.remove('login-error');
+      void card.offsetWidth;
+      card.classList.add('login-error');
+      return;
+    }
     renderProfileState(result.state);
   } catch { status.textContent = 'Die Anmeldung ist fehlgeschlagen.'; }
   finally { submit.disabled = false; }
 });
+document.querySelectorAll('.password-reveal').forEach(button => button.addEventListener('click', () => {
+  const input = document.getElementById(button.dataset.passwordTarget);
+  if (!input) return;
+  const revealing = input.type === 'password';
+  input.type = revealing ? 'text' : 'password';
+  button.textContent = revealing ? 'Verbergen' : 'Anzeigen';
+  button.setAttribute('aria-pressed', String(revealing));
+  button.setAttribute('aria-label', revealing ? 'Passwort verbergen' : 'Passwort anzeigen');
+}));
 document.getElementById('profileAvatar').addEventListener('click', () => {
   if (!browserProfileState.loggedIn) return;
   populateProfileEditor();
