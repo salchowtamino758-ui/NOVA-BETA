@@ -355,10 +355,11 @@ function applyYoutubeCosmetics(view) {
   if (!isYoutubeHost(pageHost)) return;
   const enabled = adBlockEnabled && !isExceptedSite(pageHost);
   const rules = [];
-  if (enabled && youtubeSponsoredBlocking) rules.push('ytd-promoted-sparkles-web-renderer,ytd-promoted-video-renderer,ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer,ytd-display-ad-renderer,ytd-banner-promo-renderer,ytd-statement-banner-renderer,#masthead-ad');
-  if (enabled && youtubeOverlayBlocking) rules.push('.ytp-ad-overlay-container,.ytp-ad-overlay-slot,.ytp-ad-text-overlay,.ytp-ad-preview-container');
+  if (enabled && (youtubeAdBlocking || youtubeSponsoredBlocking)) rules.push('ytd-promoted-sparkles-web-renderer,ytd-promoted-video-renderer,ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer,ytd-display-ad-renderer,ytd-action-companion-ad-renderer,ytd-banner-promo-renderer,ytd-statement-banner-renderer,#masthead-ad');
+  if (enabled && (youtubeAdBlocking || youtubeOverlayBlocking)) rules.push('.ytp-ad-overlay-container,.ytp-ad-overlay-slot,.ytp-ad-text-overlay,.ytp-ad-preview-container');
   const css = rules.length ? `${rules.join(',')} { display:none !important; }` : '';
-  const script = `(()=>{let s=document.getElementById('nova-youtube-ad-style');if(!s){s=document.createElement('style');s.id='nova-youtube-ad-style';(document.head||document.documentElement).appendChild(s)}s.textContent=${JSON.stringify(css)}})()`;
+  const runAdSkip = enabled && youtubeAdBlocking;
+  const script = `(()=>{const active=${runAdSkip};let s=document.getElementById('nova-youtube-ad-style');if(!s){s=document.createElement('style');s.id='nova-youtube-ad-style';(document.head||document.documentElement).appendChild(s)}s.textContent=${JSON.stringify(css)};if(window.__novaYoutubeAdSkipTimer){clearInterval(window.__novaYoutubeAdSkipTimer);window.__novaYoutubeAdSkipTimer=0}if(!active)return;const skip=()=>{const player=document.querySelector('#movie_player.ad-showing,#movie_player.ad-interrupting');if(!player)return;const button=player.querySelector('.ytp-ad-skip-button-modern:not([disabled]),.ytp-skip-ad-button:not([disabled]),.ytp-ad-skip-button:not([disabled])');if(button&&button.getAttribute('aria-disabled')!=='true'){button.click();return}const close=player.querySelector('.ytp-ad-overlay-close-button');if(close)close.click()};skip();window.__novaYoutubeAdSkipTimer=setInterval(skip,450)})()`;
   view.webContents.executeJavaScript(script).catch(() => {});
 }
 
