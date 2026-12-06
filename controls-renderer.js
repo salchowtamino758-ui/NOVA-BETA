@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 let mode = 'adblock';
-let protectionPrefs = { enabled: true, popupProtection: true, redirectProtection: true, siteExceptions: [] };
+let protectionPrefs = { enabled: true, popupProtection: true, redirectProtection: true, youtubeAdBlocking: true, youtubeSponsoredBlocking: true, youtubeOverlayBlocking: true, siteExceptions: [] };
 let activeHost = '';
 let appearancePrefs = { theme: 'red', accent: '', wallpaper: 'aurora', wallpaperImage: '', wallpaperImageName: '', roundness: 14, glow: true, calmMotion: false, compactChrome: false, showSidebar: true, showClock: false, showShortcuts: true, showHomeCards: true };
 const themeColors = { red: '#ff4d5f', violet: '#a88bff', cyan: '#63ddd6', ember: '#ffa16b' };
@@ -30,11 +30,17 @@ function renderBlockState(current) {
     enabled: current.enabled,
     popupProtection: current.popupProtection,
     redirectProtection: current.redirectProtection,
+    youtubeAdBlocking: current.youtubeAdBlocking !== false,
+    youtubeSponsoredBlocking: current.youtubeSponsoredBlocking !== false,
+    youtubeOverlayBlocking: current.youtubeOverlayBlocking !== false,
     siteExceptions: current.siteExceptions || protectionPrefs.siteExceptions || []
   };
   $('globalProtectionToggle').checked = protectionPrefs.enabled;
   $('popupProtectionToggle').checked = protectionPrefs.popupProtection;
   $('redirectProtectionToggle').checked = protectionPrefs.redirectProtection;
+  $('youtubeAdBlockingToggle').checked = protectionPrefs.youtubeAdBlocking;
+  $('youtubeSponsoredBlockingToggle').checked = protectionPrefs.youtubeSponsoredBlocking;
+  $('youtubeOverlayBlockingToggle').checked = protectionPrefs.youtubeOverlayBlocking;
   $('activeSite').textContent = activeHost || 'Keine Website geöffnet';
   const siteProtected = Boolean(activeHost && current.siteProtected);
   $('siteProtectionToggle').checked = siteProtected;
@@ -169,6 +175,9 @@ $('checkUpdatesButton').addEventListener('click', async () => {
 $('globalProtectionToggle').addEventListener('change', event => saveProtection('enabled', event.target.checked));
 $('popupProtectionToggle').addEventListener('change', event => saveProtection('popupProtection', event.target.checked));
 $('redirectProtectionToggle').addEventListener('change', event => saveProtection('redirectProtection', event.target.checked));
+$('youtubeAdBlockingToggle').addEventListener('change', event => saveProtection('youtubeAdBlocking', event.target.checked));
+$('youtubeSponsoredBlockingToggle').addEventListener('change', event => saveProtection('youtubeSponsoredBlocking', event.target.checked));
+$('youtubeOverlayBlockingToggle').addEventListener('change', event => saveProtection('youtubeOverlayBlocking', event.target.checked));
 $('siteProtectionToggle').addEventListener('change', event => setSiteProtection(event.target.checked));
 
 document.querySelectorAll('.theme-card').forEach(card => card.addEventListener('click', () => {

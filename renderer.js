@@ -21,8 +21,8 @@ window.setTimeout(() => document.getElementById('novaIntro')?.classList.add('nov
 function readProtectionPrefs() {
   try {
     const saved = JSON.parse(localStorage.getItem('test-browser-protection') || '{}');
-    return { enabled: saved.enabled !== false, popupProtection: saved.popupProtection !== false, redirectProtection: saved.redirectProtection !== false, siteExceptions: Array.isArray(saved.siteExceptions) ? saved.siteExceptions : [] };
-  } catch { return { enabled: true, popupProtection: true, redirectProtection: true, siteExceptions: [] }; }
+    return { enabled: saved.enabled !== false, popupProtection: saved.popupProtection !== false, redirectProtection: saved.redirectProtection !== false, youtubeAdBlocking: saved.youtubeAdBlocking !== false, youtubeSponsoredBlocking: saved.youtubeSponsoredBlocking !== false, youtubeOverlayBlocking: saved.youtubeOverlayBlocking !== false, siteExceptions: Array.isArray(saved.siteExceptions) ? saved.siteExceptions : [] };
+  } catch { return { enabled: true, popupProtection: true, redirectProtection: true, youtubeAdBlocking: true, youtubeSponsoredBlocking: true, youtubeOverlayBlocking: true, siteExceptions: [] }; }
 }
 function activeHost() {
   const active = state.tabs.find(tab => tab.id === state.activeId);
@@ -212,6 +212,9 @@ function renderAdBlock(next) {
   document.getElementById('globalProtectionToggle').checked = Boolean(next.enabled);
   document.getElementById('popupProtectionToggle').checked = Boolean(next.popupProtection);
   document.getElementById('redirectProtectionToggle').checked = Boolean(next.redirectProtection);
+  document.getElementById('youtubeAdBlockingToggle').checked = next.youtubeAdBlocking !== false;
+  document.getElementById('youtubeSponsoredBlockingToggle').checked = next.youtubeSponsoredBlocking !== false;
+  document.getElementById('youtubeOverlayBlockingToggle').checked = next.youtubeOverlayBlocking !== false;
   document.getElementById('siteBlockedCount').textContent = String(next.blockedForSite || 0);
   document.getElementById('totalBlockedCount').textContent = String(next.blocked || 0);
   document.getElementById('protectionEvents').textContent = `${next.popupBlocked || 0} Pop-ups · ${next.redirectBlocked || 0} Werbe-Weiterleitungen verhindert`;
@@ -249,6 +252,9 @@ adblockToggle.addEventListener('click', () => { closePagePanels(); window.browse
 document.getElementById('globalProtectionToggle').addEventListener('change', event => { protectionPrefs.enabled = event.target.checked; persistProtectionPrefs(); });
 document.getElementById('popupProtectionToggle').addEventListener('change', event => { protectionPrefs.popupProtection = event.target.checked; persistProtectionPrefs(); });
 document.getElementById('redirectProtectionToggle').addEventListener('change', event => { protectionPrefs.redirectProtection = event.target.checked; persistProtectionPrefs(); });
+document.getElementById('youtubeAdBlockingToggle').addEventListener('change', event => { protectionPrefs.youtubeAdBlocking = event.target.checked; persistProtectionPrefs(); });
+document.getElementById('youtubeSponsoredBlockingToggle').addEventListener('change', event => { protectionPrefs.youtubeSponsoredBlocking = event.target.checked; persistProtectionPrefs(); });
+document.getElementById('youtubeOverlayBlockingToggle').addEventListener('change', event => { protectionPrefs.youtubeOverlayBlocking = event.target.checked; persistProtectionPrefs(); });
 document.getElementById('siteProtectionToggle').addEventListener('change', event => {
   const host = activeHost(); if (!host) return;
   const exceptions = new Set(protectionPrefs.siteExceptions);

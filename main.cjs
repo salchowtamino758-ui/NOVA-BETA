@@ -36,6 +36,9 @@ let adBlockEnabled = true;
 let adBlockedCount = 0;
 let popupProtection = true;
 let redirectProtection = true;
+let youtubeAdBlocking = true;
+let youtubeSponsoredBlocking = true;
+let youtubeOverlayBlocking = true;
 let siteExceptions = new Set();
 const blockedBySite = new Map();
 let popupBlockedCount = 0;
@@ -334,9 +337,9 @@ function isYoutubeUrl(value) {
 }
 
 function isYoutubeAdRequest(details) {
+  if (!youtubeAdBlocking) return false;
   try {
     const url = new URL(details.url);
-    return isYoutubeHost(url.hostname.toLowerCase())
     const requestPath = url.pathname.toLowerCase();
     return isYoutubeHost(url.hostname.toLowerCase())
       && (requestPath.startsWith('/pagead/')
@@ -344,6 +347,21 @@ function isYoutubeAdRequest(details) {
         || requestPath.startsWith('/api/stats/ads'));
   } catch { return false; }
 }
+
+function applyYoutubeCosmetics(view) {
+  if (!view || view.webContents.isDestroyed()) return;
+  let pageHost = '';
+  try { pageHost = new URL(view.webContents.getURL()).hostname.toLowerCase(); } catch { return; }
+  if (!isYoutubeHost(pageHost)) return;
+  const enabled = adBlockEnabled && !isExceptedSite(pageHost);
+  const rules = [];
+  if (enabled && youtubeSponsoredBlocking) rules.push('ytd-promoted-sparkles-web-renderer,ytd-promoted-video-renderer,ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer,ytd-display-ad-renderer,ytd-banner-promo-renderer,ytd-statement-banner-renderer,#masthead-ad');
+  if (enabled && youtubeOverlayBlocking) rules.push('.ytp-ad-overlay-container,.ytp-ad-overlay-slot,.ytp-ad-text-overlay,.ytp-ad-preview-container');
+  const css = rules.length ? `${rules.join(',')} { display:none !important; }` : '';
+  const script = `(()=>{let s=document.getElementById('nova-youtube-ad-style');if(!s){s=document.createElement('style');s.id='nova-youtube-ad-style';(document.head||document.documentElement).appendChild(s)}s.textContent=${JSON.stringify(css)}})()`;
+  view.webContents.executeJavaScript(script).catch(() => {});
+}
+
 
 function publishFilterState() {
   if (win && !win.isDestroyed()) win.webContents.send('browser:adblock-filter-state', filterState);
@@ -886,7 +904,7 @@ function makeTab(url = null) {
   const record = { id, view, url: '', title: 'Neuer Tab', loading: Boolean(url), hasNavigated: false, htmlFullscreen: false, error: '' };
   tabs.set(id, record);
   view.webContents.setWindowOpenHandler(({ url: target }) => {
-    if (popupProtection && !isYoutubeUrl(view.webContents.getURL())) {
+    if (popupProtection) {
       popupBlockedCount += 1;
       if (win && !win.isDestroyed()) win.webContents.send('browser:adblock-count', { total: adBlockedCount, popupBlocked: popupBlockedCount });
       return { action: 'deny' };
@@ -901,7 +919,7 @@ function makeTab(url = null) {
     if (!/^https?:/i.test(target)) event.preventDefault();
   });
   view.webContents.on('will-redirect', (event, target, _inPlace, isMainFrame) => {
-    if (!redirectProtection || !isMainFrame || isYoutubeUrl(view.webContents.getURL())) return;
+    if (!redirectProtection || !isMainFrame) return;
     try {
       const host = new URL(target).hostname.toLowerCase();
       if (adAndTrackerHosts.some(domain => host === domain || host.endsWith(`.${domain}`))) {
@@ -930,6 +948,7 @@ function makeTab(url = null) {
   view.webContents.on('did-stop-loading', () => {
     record.loading = false;
     record.url = record.hasNavigated ? view.webContents.getURL() : '';
+    applyYoutubeCosmetics(view);
     sendState();
   });
   view.webContents.on('did-fail-load', (_event, code, description, failedUrl, isMainFrame) => {
@@ -1344,20 +1363,24 @@ ipcMain.handle('browser:page-panel-width', (event, width) => {
   layout();
   return pagePanelWidth;
 });
-ipcMain.handle('browser:adblock-state', (_event, host = '') => ({ enabled: adBlockEnabled, blocked: adBlockedCount, blockedForSite: blockedBySite.get(String(host).toLowerCase()) || 0, siteProtected: !siteExceptions.has(String(host).toLowerCase()), popupProtection, redirectProtection, popupBlocked: popupBlockedCount, redirectBlocked: redirectBlockedCount, ...filterState }));
-ipcMain.handle('browser:adblock-settings-get', () => ({ enabled: adBlockEnabled, popupProtection, redirectProtection, siteExceptions: [...siteExceptions] }));
+ipcMain.handle('browser:adblock-state', (_event, host = '') => ({ enabled: adBlockEnabled, blocked: adBlockedCount, blockedForSite: blockedBySite.get(String(host).toLowerCase()) || 0, siteProtected: !isExceptedSite(String(host).toLowerCase()), popupProtection, redirectProtection, youtubeAdBlocking, youtubeSponsoredBlocking, youtubeOverlayBlocking, popupBlocked: popupBlockedCount, redirectBlocked: redirectBlockedCount, ...filterState }));
+ipcMain.handle('browser:adblock-settings-get', () => ({ enabled: adBlockEnabled, popupProtection, redirectProtection, youtubeAdBlocking, youtubeSponsoredBlocking, youtubeOverlayBlocking, siteExceptions: [...siteExceptions] }));
 ipcMain.handle('browser:adblock-refresh', () => refreshFilterLists());
 ipcMain.handle('browser:adblock-settings', (_event, settings = {}) => {
   const wasEnabled = adBlockEnabled;
   adBlockEnabled = Boolean(settings.enabled);
   popupProtection = Boolean(settings.popupProtection);
   redirectProtection = Boolean(settings.redirectProtection);
+  youtubeAdBlocking = settings.youtubeAdBlocking !== false;
+  youtubeSponsoredBlocking = settings.youtubeSponsoredBlocking !== false;
+  youtubeOverlayBlocking = settings.youtubeOverlayBlocking !== false;
   siteExceptions = new Set(Array.isArray(settings.siteExceptions) ? settings.siteExceptions.filter(host => typeof host === 'string').map(host => host.toLowerCase()) : []);
   if (filterBlocker && adBlockSession && wasEnabled !== adBlockEnabled) {
     if (adBlockEnabled && !filterBlocker.isBlockingEnabled(adBlockSession)) filterBlocker.enableBlockingInSession(adBlockSession);
     else if (!adBlockEnabled && filterBlocker.isBlockingEnabled(adBlockSession)) filterBlocker.disableBlockingInSession(adBlockSession);
   }
-  const nextSettings = { enabled: adBlockEnabled, blocked: adBlockedCount, popupProtection, redirectProtection, siteExceptions: [...siteExceptions] };
+  const nextSettings = { enabled: adBlockEnabled, blocked: adBlockedCount, popupProtection, redirectProtection, youtubeAdBlocking, youtubeSponsoredBlocking, youtubeOverlayBlocking, siteExceptions: [...siteExceptions] };
+  for (const record of tabs.values()) applyYoutubeCosmetics(record.view);
   if (win && !win.isDestroyed()) win.webContents.send('browser:adblock-settings-update', nextSettings);
   return nextSettings;
 });
