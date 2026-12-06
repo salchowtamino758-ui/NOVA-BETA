@@ -21,7 +21,7 @@
     <section id="adblockContent" class="control-content">
       <div class="panel-intro"><span class="intro-eyebrow">WEB-SCHUTZ</span><h1>Werbe- & Trackerschutz</h1><p>Kontrolliere den Schutz pro Seite und sieh, welche Filter aktiv sind.</p></div>
       <div class="filter-engine-card"><span id="filterStateLed" class="filter-state-led loading"></span><div class="filter-engine-copy"><b id="filterStateTitle">Filterlisten werden geladen</b><small id="filterStateDetail">Einfache Schutzregeln sind aktiv</small></div><button id="filterRefreshButton" class="filter-refresh-button" type="button" title="Filterlisten aktualisieren">↻</button></div>
-      <div class="youtube-exempt"><span class="youtube-badge">▶</span><div><b>YouTube läuft normal</b><small>Werbe- und Trackerfilter sind dort aus. Auf anderen Seiten bleibt der Schutz aktiv.</small></div><span class="status-pill">AUSGENOMMEN</span></div>
+      <div class="youtube-filter-note active"><span class="youtube-mini-icon">▶</span><div><b>YouTube-Filter aktiv</b><small>Aktive Filterlisten werden auch auf YouTube angewendet. Bei Änderungen der Website können einzelne Anzeigen durchkommen.</small></div><span class="status-pill">AKTIV</span></div>
       <div class="site-protection"><div class="site-symbol">◇</div><div class="site-copy"><b id="siteProtectionTitle">Seitenschutz</b><small id="activeSite">Keine Website geöffnet</small></div><label class="switch"><input id="siteProtectionToggle" type="checkbox" checked><span></span></label></div>
       <label class="setting-row"><span><b>Werbe- & Trackerschutz</b><small>Filterlisten und lokale Regeln</small></span><span class="switch"><input id="globalProtectionToggle" type="checkbox" checked><span></span></span></label>
       <div class="section-eyebrow">ZUSÄTZLICHER SCHUTZ</div>
@@ -34,6 +34,11 @@
 
     <section id="appearanceContent" class="control-content" hidden>
       <div class="panel-intro"><span class="intro-eyebrow">DEIN BROWSER · DEIN STIL</span><h1>Gestalte deinen Raum</h1><p>Änderungen werden sofort übernommen und lokal gespeichert.</p></div>
+      <section class="update-settings-card" aria-label="Browserupdates">
+        <span class="update-settings-icon">↻</span>
+        <div class="update-settings-copy"><b id="updateSettingsTitle">Updates</b><small id="updateSettingsDetail">Beim Start und regelmäßig wird nach neuen Versionen gesucht.</small></div>
+        <button id="checkUpdatesButton" type="button">Jetzt suchen</button>
+      </section>
       <div class="section-eyebrow">FARBTHEMEN</div>
       <div class="themes">
         <button class="theme-card active" data-theme="red" type="button"><span class="theme-swatch red"></span><b>Rot</b><small>Standard</small></button>
