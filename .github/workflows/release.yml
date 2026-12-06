@@ -14,6 +14,15 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - name: Create a release tag from the package version
+        shell: pwsh
+        run: |
+          $version = node -p "require('./package.json').version"
+          $tag = "v$version"
+          $existing = git ls-remote --tags origin "refs/tags/$tag"
+          if ($existing) { throw "Tag $tag already exists. Increase package.json version." }
+          git tag $tag
+          git push origin $tag
       - name: Build and publish installer plus update metadata
         run: npm run dist -- --publish always
         env:

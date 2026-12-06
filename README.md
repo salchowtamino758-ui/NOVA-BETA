@@ -4,7 +4,7 @@ Windows desktop browser based on Electron. Messaging and Discord chat have been 
 
 ## GitHub Releases and updates
 
-This project targets `https://github.com/salchowtamino758-ui/NOVA-BETA`. Pushing the project to `main` triggers the included GitHub Actions workflow. It builds a Windows NSIS installer and publishes the installer and update metadata to GitHub Releases. For later versions, increase `package.json`'s version and push the update to `main`.
+This project targets `https://github.com/salchowtamino758-ui/NOVA-BETA`. Pushing the project to `main` triggers the included GitHub Actions workflow. It tags the current `package.json` version, builds a Windows NSIS installer, and publishes the installer and update metadata to GitHub Releases. For later versions, increase `package.json`'s version and push the update to `main`.
 
 ## Owner Panel limit
 
