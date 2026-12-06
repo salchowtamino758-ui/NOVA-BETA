@@ -46,7 +46,7 @@ function togglePanel(panel) {
   const show = panel.hidden;
   closePanels();
   panel.hidden = !show;
-  if (show) window.browserAPI.setPagePanelWidth(panel.classList.contains('game-stats-panel') || panel.classList.contains('history-panel') ? 430 : 390);
+  if (show) window.browserAPI.setPagePanelWidth(panel.classList.contains('owner-panel') ? 560 : panel.classList.contains('game-stats-panel') || panel.classList.contains('history-panel') ? 430 : 390);
 }
 function renderTabs() {
   tabsRow.replaceChildren();
@@ -887,6 +887,27 @@ document.querySelectorAll('.password-reveal').forEach(button => button.addEventL
   button.setAttribute('aria-pressed', String(revealing));
   button.setAttribute('aria-label', revealing ? 'Passwort verbergen' : 'Passwort anzeigen');
 }));
+function renderPasswordStrength() {
+  const input = document.getElementById('createPassword');
+  const meter = document.getElementById('passwordStrength');
+  const label = document.getElementById('passwordStrengthText');
+  if (!input || !meter || !label) return;
+  const value = input.value;
+  const checks = [
+    value.length >= 8,
+    value.length >= 12,
+    /[a-z]/.test(value) && /[A-Z]/.test(value),
+    /[0-9]/.test(value) && /[^A-Za-z0-9]/.test(value)
+  ];
+  const score = value ? checks.filter(Boolean).length : 0;
+  meter.dataset.strength = String(score);
+  label.textContent = !value ? 'Verwende mindestens 8 Zeichen.'
+    : score <= 1 ? 'Schwach · länger und abwechslungsreicher wählen.'
+      : score === 2 ? 'Mittel · ergänze Großbuchstaben, Zahlen oder Zeichen.'
+        : score === 3 ? 'Gut · ein längeres Passwort ist noch sicherer.'
+          : 'Starkes Passwort.';
+}
+document.getElementById('createPassword').addEventListener('input', renderPasswordStrength);
 document.getElementById('profileAvatar').addEventListener('click', () => {
   if (!browserProfileState.loggedIn) return;
   populateProfileEditor();
