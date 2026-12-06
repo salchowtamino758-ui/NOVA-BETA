@@ -548,29 +548,76 @@ document.getElementById('vpnConfigHelpLink').addEventListener('click', () => win
 setInterval(() => { if (!vpnPanel.hidden) refreshVpnState(); }, 5000);
 document.getElementById('themeToggle').addEventListener('click', () => { closePagePanels(); window.browserAPI.openControlPanel('appearance'); });
 document.getElementById('editShortcuts').addEventListener('click', () => { closePagePanels(); window.browserAPI.openControlPanel('appearance'); });
-document.getElementById('addShortcut').addEventListener('click', () => {
-  const raw = window.prompt('Welche Webseite soll als Schnellzugriff gespeichert werden?');
-  if (!raw?.trim()) return;
-  const value = raw.trim();
-  const url = /^(https?:\/\/)/i.test(value) ? value : `https://${value}`;
-  const label = (() => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return value; } })();
-  const shortcuts = JSON.parse(localStorage.getItem('test-browser-shortcuts') || '[]');
-  if (!shortcuts.some(item => item.url === url)) shortcuts.push({ title: label, url });
-  localStorage.setItem('test-browser-shortcuts', JSON.stringify(shortcuts));
+const shortcutModal = document.getElementById('shortcutModal');
+const shortcutForm = document.getElementById('shortcutForm');
+function openShortcutDialog() {
+  shortcutForm.reset();
+  document.getElementById('shortcutDialogStatus').textContent = '';
+  shortcutModal.hidden = false;
+  document.getElementById('shortcutUrl').focus();
+}
+function closeShortcutDialog() {
+  shortcutModal.hidden = true;
+  document.getElementById('addShortcut').focus();
+}
+document.getElementById('addShortcut').addEventListener('click', openShortcutDialog);
+document.getElementById('shortcutCancel').addEventListener('click', closeShortcutDialog);
+document.getElementById('shortcutDialogClose').addEventListener('click', closeShortcutDialog);
+shortcutModal.addEventListener('click', event => {
+  if (event.target === shortcutModal) closeShortcutDialog();
+});
+shortcutForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const status = document.getElementById('shortcutDialogStatus');
+  const rawUrl = document.getElementById('shortcutUrl').value.trim();
+  const url = normalizeWebUrl(rawUrl);
+  if (!url) {
+    status.textContent = 'Bitte gib eine gültige Webadresse ein, zum Beispiel beispiel.de.';
+    document.getElementById('shortcutUrl').focus();
+    return;
+  }
+  let shortcuts = [];
+  try {
+    const stored = JSON.parse(localStorage.getItem('test-browser-shortcuts') || '[]');
+    if (Array.isArray(stored)) shortcuts = stored;
+  } catch {}
+  if (shortcuts.some(item => item && normalizeWebUrl(item.url || '') === url)) {
+    status.textContent = 'Diese Webseite ist bereits bei deinen Schnellzugriffen.';
+    return;
+  }
+  const parsed = new URL(url);
+  const title = document.getElementById('shortcutName').value.trim() || parsed.hostname.replace(/^www\./i, '');
+  shortcuts.push({ title: title.slice(0, 32), url });
+  try {
+    localStorage.setItem('test-browser-shortcuts', JSON.stringify(shortcuts));
+  } catch {
+    status.textContent = 'Der Schnellzugriff konnte nicht auf diesem Gerät gespeichert werden.';
+    return;
+  }
   renderShortcuts();
+  closeShortcutDialog();
 });
 function renderShortcuts() {
   const container = document.querySelector('.quick-links');
+  if (!container) return;
   for (const node of [...container.querySelectorAll('[data-custom="true"]')]) node.remove();
   let shortcuts = [];
-  try { shortcuts = JSON.parse(localStorage.getItem('test-browser-shortcuts') || '[]'); } catch {}
+  try {
+    const stored = JSON.parse(localStorage.getItem('test-browser-shortcuts') || '[]');
+    if (Array.isArray(stored)) shortcuts = stored;
+  } catch {}
   const add = document.getElementById('addShortcut');
   for (const item of shortcuts) {
-    const button = document.createElement('button'); button.dataset.custom = 'true'; button.title = item.url;
-    const icon = document.createElement('span'); icon.className = 'site-icon custom-icon'; icon.textContent = item.title.slice(0, 1).toUpperCase();
-    const title = document.createElement('span'); title.textContent = item.title;
+    if (!item || typeof item.url !== 'string') continue;
+    const url = normalizeWebUrl(item.url);
+    if (!url) continue;
+    const label = typeof item.title === 'string' && item.title.trim() ? item.title.trim().slice(0, 32) : new URL(url).hostname;
+    const button = document.createElement('button');
+    button.type = 'button'; button.dataset.custom = 'true'; button.title = url;
+    const icon = document.createElement('span'); icon.className = 'site-icon custom-icon'; icon.textContent = label.slice(0, 1).toUpperCase();
+    const title = document.createElement('span'); title.textContent = label;
     const arrow = document.createElement('i'); arrow.textContent = '↗';
-    button.append(icon, title, arrow); button.addEventListener('click', () => navigate(item.url));
+    button.append(icon, title, arrow); button.addEventListener('click', () => navigate(url));
     container.insertBefore(button, add);
   }
 }
@@ -985,6 +1032,9 @@ renderSidebarShortcuts();
 document.addEventListener('keydown', event => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'l') { event.preventDefault(); showAddressToolbar(); }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 't') { event.preventDefault(); window.browserAPI.newTab(); }
-  if (event.key === 'Escape') { closePanels(); hideAddressToolbar(); }
+  if (event.key === 'Escape') {
+    if (!shortcutModal.hidden) { closeShortcutDialog(); return; }
+    closePanels(); hideAddressToolbar();
+  }
 });
 

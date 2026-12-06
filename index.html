@@ -94,7 +94,7 @@
             </div>
           </div>
         </div>
-        <footer class="welcome-footer"><span><b>NOVA BETA</b> <i>·</i> VERSION 0.8.8</span><span>WEB-SUCHE MIT GOOGLE</span></footer>
+        <footer class="welcome-footer"><span><b>NOVA BETA</b> <i>·</i> VERSION 0.8.9</span><span>WEB-SUCHE MIT GOOGLE</span></footer>
       </section>
       <section class="floating-panel" id="modPanel" hidden>
         <div class="panel-heading"><div><small>DEIN BROWSER · DEIN STIL</small><h2>Gestalte deinen Raum</h2></div><button class="close-panel" data-close="modPanel">×</button></div>
@@ -269,6 +269,26 @@
       <small>Deine Angaben bleiben auf diesem PC und werden nicht an besuchte Websites übertragen. Das Passwort wird nicht im Klartext gespeichert.</small>
     </div>
   </section>
+  <div class="shortcut-modal-backdrop" id="shortcutModal" hidden>
+    <section class="shortcut-modal" role="dialog" aria-modal="true" aria-labelledby="shortcutDialogTitle">
+      <header class="shortcut-modal-header">
+        <div><small>SCHNELLZUGRIFF</small><h2 id="shortcutDialogTitle">Webseite hinzufügen</h2></div>
+        <button id="shortcutDialogClose" class="shortcut-modal-close" type="button" aria-label="Dialog schließen">×</button>
+      </header>
+      <p class="shortcut-modal-copy">Speichere eine Webseite, damit du sie direkt von deiner Startseite öffnen kannst.</p>
+      <form id="shortcutForm" class="shortcut-modal-form" autocomplete="off">
+        <label for="shortcutName">Name <span>optional</span></label>
+        <input id="shortcutName" maxlength="32" placeholder="z. B. Meine Seite">
+        <label for="shortcutUrl">Webadresse</label>
+        <input id="shortcutUrl" maxlength="2048" inputmode="url" placeholder="https://beispiel.de" required>
+        <div id="shortcutDialogStatus" class="shortcut-modal-status" role="status" aria-live="polite"></div>
+        <footer class="shortcut-modal-actions">
+          <button id="shortcutCancel" class="shortcut-cancel" type="button">Abbrechen</button>
+          <button class="shortcut-save" type="submit">Hinzufügen <span>↗</span></button>
+        </footer>
+      </form>
+    </section>
+  </div>
   <script src="renderer.js"></script>
 </body>
 </html>
