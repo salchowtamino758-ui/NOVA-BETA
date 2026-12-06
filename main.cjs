@@ -333,6 +333,14 @@ function isYoutubeUrl(value) {
   try { return isYoutubeHost(new URL(value).hostname.toLowerCase()); } catch { return false; }
 }
 
+function isYoutubeAdRequest(details) {
+  try {
+    const url = new URL(details.url);
+    return isYoutubeHost(url.hostname.toLowerCase())
+      && /\\/(?:pagead\\/|ptracking(?:\\/|$)|api\\/stats\\/ads(?:[/?]|$))/i.test(url.pathname);
+  } catch { return false; }
+}
+
 function publishFilterState() {
   if (win && !win.isDestroyed()) win.webContents.send('browser:adblock-filter-state', filterState);
 }
@@ -355,6 +363,10 @@ function fallbackFilter(details, callback) {
   if (!adBlockEnabled) return callback({});
   const siteHost = requestSiteHost(details);
   if (isExceptedSite(siteHost)) return callback({});
+  if (isYoutubeAdRequest(details)) {
+    countBlockedRequest(siteHost || 'youtube.com');
+    return callback({ cancel: true });
+  }
   try {
     const host = new URL(details.url).hostname.toLowerCase();
     if (adAndTrackerHosts.some(domain => hostMatches(host, domain))) {
@@ -378,6 +390,10 @@ function activateFilterBlocker(blocker, ses) {
     if (!adBlockEnabled) return callback({});
     const siteHost = requestSiteHost(details);
     if (isExceptedSite(siteHost)) return callback({});
+    if (isYoutubeAdRequest(details)) {
+      countBlockedRequest(siteHost || 'youtube.com');
+      return callback({ cancel: true });
+    }
     originalOnBeforeRequest(details, response => {
       if (response.cancel || response.redirectURL) return callback(response);
       try {
@@ -801,7 +817,7 @@ function layout() {
     if (activeControlPanel) {
       win.contentView.removeChildView(controlsView);
       win.contentView.addChildView(controlsView);
-      const panelWidth = activeControlPanel === 'appearance' ? 438 : 370;
+      const panelWidth = activeControlPanel === 'appearance' ? 560 : 440;
       const top = toolbarVisible ? (compactChrome ? 76 : 92) : (compactChrome ? 42 : 50);
       controlsView.setBounds({ x: Math.max(0, width - panelWidth - 10), y: top, width: Math.min(panelWidth, width), height: Math.max(100, height - top - 8) });
     } else controlsView.setBounds({ x: 0, y: 0, width: 0, height: 0 });
