@@ -121,3 +121,17 @@ body{background:transparent}.controls-shell{border-color:rgba(196,174,255,.2);ba
 /* NOVA BETA 0.8.7 — crisp studio surfaces */
 .controls-shell{background:radial-gradient(ellipse at 96% 0,rgba(var(--accent-rgb),.16),transparent 42%),linear-gradient(155deg,rgba(26,26,40,.995),rgba(10,11,19,.997));border-color:rgba(219,201,255,.21);box-shadow:0 38px 110px rgba(0,0,0,.74),0 0 56px rgba(var(--accent-rgb),.085)}.controls-header{height:66px;background:linear-gradient(100deg,rgba(var(--accent-rgb),.075),transparent 64%)}.header-brand small{letter-spacing:1.55px}.header-brand b{letter-spacing:-.3px}.mode-tabs button.active{background:linear-gradient(110deg,rgba(var(--accent-rgb),.19),rgba(var(--accent-rgb),.065));border-color:rgba(var(--accent-rgb),.27);box-shadow:0 6px 19px rgba(var(--accent-rgb),.13)}.control-content{padding-left:18px;padding-right:18px}.panel-intro h1{font-size:23px}.design-preview{background:radial-gradient(ellipse at 82% 0,rgba(var(--accent-rgb),.2),transparent 43%),linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border-color:rgba(218,201,255,.2);box-shadow:0 20px 48px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.055)}.preview-browser{border-color:rgba(228,215,255,.2);box-shadow:0 13px 34px rgba(0,0,0,.43)}.preview-browser-page{background:radial-gradient(ellipse at 50% 14%,rgba(var(--accent-rgb),.22),transparent 65%),linear-gradient(165deg,#1b1a26,#11121a)}.preview-caption>strong{border-color:rgba(var(--accent-rgb),.3);background:linear-gradient(130deg,rgba(var(--accent-rgb),.14),rgba(var(--accent-rgb),.055));box-shadow:inset 0 1px rgba(255,255,255,.04)}.setting-row{min-height:57px}.setting-row:hover{background:linear-gradient(125deg,rgba(var(--accent-rgb),.1),rgba(255,255,255,.018));box-shadow:0 10px 24px rgba(0,0,0,.22),0 0 20px rgba(var(--accent-rgb),.07)}.wallpaper-card.active,.theme-card.active{box-shadow:0 0 0 1px rgba(var(--accent-rgb),.22),0 9px 23px rgba(var(--accent-rgb),.08)}
 @media(max-height:700px){.control-content{padding:10px 15px}.controls-header{height:56px}.preview-browser-page{min-height:124px}.design-preview{margin:8px 0 12px}}
+
+
+/* NOVA BETA 0.8.8 — solid studio surfaces, no frosted glass */
+.controls-shell{background:#12131a;border-color:#30313c;box-shadow:0 28px 78px rgba(0,0,0,.68);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.controls-header{background:#171821}
+.design-preview{background:#1b1c25;border-color:#343541;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.preview-browser{background:#12131a;border-color:#393a47;box-shadow:0 10px 26px rgba(0,0,0,.34)}
+.preview-browser-page{background:#181922}
+.preview-search,.design-preview.has-wallpaper-preview .preview-search{background:#242530;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.setting-row,.site-protection,.filter-engine-card,.youtube-filter-note,.update-settings-card,.theme-card,.wallpaper-card,.roundness-control{background:#1b1c25;border-color:#343541;box-shadow:none}
+.filter-engine-card{background:#24202e;border-color:#443752}
+.youtube-filter-note{background:#282024;border-color:#493139}
+.setting-row:hover,.site-protection:hover,.update-settings-card:hover,.theme-card:hover,.wallpaper-card:hover{background:#242530;border-color:rgba(var(--accent-rgb),.48);box-shadow:0 8px 20px rgba(0,0,0,.24)}
+.wallpaper-card{background-color:#1b1c25}

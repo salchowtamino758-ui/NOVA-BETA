@@ -380,3 +380,33 @@ body{font-family:"Segoe UI Variable","Segoe UI",Inter,Arial,sans-serif;backgroun
 @media(max-width:900px){.welcome-content{padding-left:24px;padding-right:24px}.home-lower{max-width:100%;margin-bottom:36px}}
 @media(max-width:700px){.welcome-heading{padding:18px 14px 15px;border-radius:22px}.welcome-heading h1{font-size:clamp(37px,9vw,50px);letter-spacing:-2px}.home-lower{margin-top:18px;margin-bottom:32px;padding:10px;border-radius:18px}.quick-links button{min-height:50px}.bottom-row{grid-template-columns:1fr}.mini-card:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){.welcome-heading::after,.tab.active::before{animation:none!important}}
+
+
+/* NOVA BETA 0.8.8 — clean matte start page */
+.custom-wallpaper-image{opacity:.39;filter:saturate(.96) brightness(.75) contrast(1.055)}
+body.has-custom-wallpaper .custom-wallpaper-image{opacity:.48;filter:saturate(1) brightness(.8) contrast(1.045)}
+.welcome-heading{max-width:790px;padding:22px 18px 8px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:nova-matte-in .68s cubic-bezier(.2,.8,.2,1) .04s both}
+.welcome-heading::before,.welcome-heading::after{display:none!important}
+.welcome-heading h1{text-shadow:0 6px 28px rgba(0,0,0,.62),0 1px 3px rgba(0,0,0,.75)}
+.welcome-heading>p{text-shadow:0 2px 9px rgba(0,0,0,.92);color:#e0dce8}
+.hero-search{background:#171821;border-color:#393947;box-shadow:0 12px 30px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.035);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero-search:focus-within{border-color:rgba(var(--accent-rgb),.66);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12),0 12px 30px rgba(0,0,0,.38)}
+.shortcut-hint{text-shadow:0 2px 8px #000}
+.home-lower{max-width:950px;margin:clamp(25px,4vh,40px) auto 64px;padding:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:nova-matte-in .62s cubic-bezier(.2,.8,.2,1) .14s both}
+.section-label{color:#d9d5e0;text-shadow:0 2px 7px rgba(0,0,0,.9)}
+.quick-links{gap:10px}
+.quick-links button{min-height:58px;border:1px solid #343541;border-radius:16px;background:#191a23;box-shadow:0 7px 18px rgba(0,0,0,.22);backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.quick-links button:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.5);background:#22232e;box-shadow:0 12px 25px rgba(0,0,0,.34)}
+.site-icon{box-shadow:none}
+.bottom-row{gap:10px}
+.mini-card{height:55px;border:1px solid #30313d;border-radius:15px;background:#191a23;box-shadow:0 7px 18px rgba(0,0,0,.2);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.mini-card:hover{background:#20212b;border-color:#454653;box-shadow:0 10px 24px rgba(0,0,0,.27)}
+.welcome-footer{color:rgba(222,218,231,.7);text-shadow:0 1px 6px #000}
+.floating-panel{background:#171821;border-color:#363744;box-shadow:0 28px 80px rgba(0,0,0,.7);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.panel-heading{background:#171821;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.panel-note{background:#20212b}
+.profile-card{background:#191a24;border-color:#3a3948;box-shadow:0 30px 90px rgba(0,0,0,.7);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@keyframes nova-matte-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:760px){.welcome-heading{padding-top:14px;padding-bottom:7px}.home-lower{margin-top:20px;margin-bottom:32px;padding:0}.quick-links button{min-height:50px}.mini-card{height:47px}}
+@media(max-width:700px){.welcome-heading{padding:18px 14px 7px}.home-lower{padding:0}.quick-links button{min-height:50px}}
+@media(prefers-reduced-motion:reduce){.welcome-heading,.home-lower{animation:none!important}}
