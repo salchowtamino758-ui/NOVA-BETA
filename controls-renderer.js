@@ -103,15 +103,67 @@ async function saveAppearance(key, value) {
   renderAppearance();
 }
 
+function renderUpdateSettings(status = { state: 'idle' }) {
+  const title = $('updateSettingsTitle');
+  const detail = $('updateSettingsDetail');
+  const button = $('checkUpdatesButton');
+  if (!title || !detail || !button) return;
+  if (status.state === 'ready') {
+    title.textContent = 'Update ist bereit';
+    detail.textContent = `Version ${status.version || ''} wurde geladen. Jetzt neu starten und installieren.`;
+    button.textContent = 'Jetzt neu starten';
+    button.disabled = false;
+  } else if (status.state === 'downloading') {
+    title.textContent = 'Update wird geladen';
+    detail.textContent = Number.isFinite(status.percent) ? `Download: ${status.percent}%` : 'Der Download läuft im Hintergrund.';
+    button.textContent = 'Wird geladen …';
+    button.disabled = true;
+  } else if (status.state === 'checking') {
+    title.textContent = 'Suche nach Updates';
+    detail.textContent = 'Verbindung zu GitHub wird geprüft.';
+    button.textContent = 'Suche läuft …';
+    button.disabled = true;
+  } else if (status.state === 'error') {
+    title.textContent = 'Updateprüfung fehlgeschlagen';
+    detail.textContent = status.message || 'Prüfe deine Internetverbindung und versuche es erneut.';
+    button.textContent = 'Erneut suchen';
+    button.disabled = false;
+  } else if (status.state === 'current') {
+    title.textContent = 'NOVA BETA ist aktuell';
+    detail.textContent = 'Es wurde keine neuere Version gefunden.';
+    button.textContent = 'Erneut suchen';
+    button.disabled = false;
+  } else {
+    title.textContent = 'Nach Updates suchen';
+    detail.textContent = 'Beim Start und regelmäßig wird nach neuen Versionen gesucht.';
+    button.textContent = 'Jetzt suchen';
+    button.disabled = false;
+  }
+}
+
 window.browserAPI.onControlsMode(setMode);
 window.browserAPI.onAdBlockFilterState(filter => filterSummary(filter));
 window.browserAPI.onAdBlockCount(() => { if (mode === 'adblock') refreshBlockState(); });
 window.browserAPI.onAdBlockSettingsUpdate(prefs => { protectionPrefs = { ...protectionPrefs, ...prefs }; if (mode === 'adblock') refreshBlockState(); });
 window.browserAPI.onAppearanceUpdate(prefs => { appearancePrefs = { ...appearancePrefs, ...prefs }; renderAppearance(); });
+window.browserAPI.onUpdateStatus(renderUpdateSettings);
+window.browserAPI.getUpdateStatus().then(renderUpdateSettings);
 
 $('closeControls').addEventListener('click', () => window.browserAPI.closeControlPanel());
 document.querySelectorAll('[data-mode-button]').forEach(button => button.addEventListener('click', () => window.browserAPI.openControlPanel(button.dataset.modeButton)));
 $('filterRefreshButton').addEventListener('click', () => window.browserAPI.refreshAdBlockFilters());
+$('checkUpdatesButton').addEventListener('click', async () => {
+  const current = await window.browserAPI.getUpdateStatus();
+  if (current?.state === 'ready') {
+    await window.browserAPI.installUpdate();
+    return;
+  }
+  renderUpdateSettings({ state: 'checking' });
+  const result = await window.browserAPI.checkForUpdates();
+  if (result?.error) renderUpdateSettings({ state: 'error', message: result.error });
+  else if (result?.state === 'ready') renderUpdateSettings(result);
+  else if (result?.busy) renderUpdateSettings(await window.browserAPI.getUpdateStatus());
+});
 $('globalProtectionToggle').addEventListener('change', event => saveProtection('enabled', event.target.checked));
 $('popupProtectionToggle').addEventListener('change', event => saveProtection('popupProtection', event.target.checked));
 $('redirectProtectionToggle').addEventListener('change', event => saveProtection('redirectProtection', event.target.checked));
