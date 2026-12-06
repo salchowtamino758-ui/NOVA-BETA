@@ -12,3 +12,32 @@
 .roundness-control small{margin-top:3px;font-size:8px;color:#8f8d98}
 .roundness-control output{color:var(--accent);font-size:9px;font-weight:700}
 .roundness-control input[type=range]{width:100%;height:4px;accent-color:var(--accent);cursor:pointer}
+
+/* NOVA BETA settings refresh */
+.control-content:not([hidden]){animation:nova-content-enter .24s cubic-bezier(.2,.8,.2,1) both}
+.controls-shell{border-color:rgba(var(--accent-rgb),.32);background:radial-gradient(ellipse at 92% 0,rgba(var(--accent-rgb),.11),transparent 40%),linear-gradient(155deg,rgba(30,29,39,.99),rgba(15,16,22,.995));box-shadow:0 24px 70px rgba(0,0,0,.58),0 0 42px rgba(var(--accent-rgb),.1)}
+.controls-header{background:linear-gradient(100deg,rgba(var(--accent-rgb),.08),transparent 72%)}
+.mode-tabs button{position:relative}
+.mode-tabs button.active{box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.08),0 4px 16px rgba(var(--accent-rgb),.08)}
+.theme-card,.wallpaper-card,.setting-row,.roundness-control,.filter-engine-card,.youtube-filter-note,.update-settings-card{transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.theme-card:hover,.wallpaper-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.setting-row:focus-within,.theme-card:focus-visible,.wallpaper-card:focus-visible,.mode-tabs button:focus-visible{outline:2px solid rgba(var(--accent-rgb),.72);outline-offset:2px}
+.youtube-filter-note.active{display:flex;align-items:center;gap:9px;padding:9px 10px;margin-bottom:9px;border:1px solid rgba(81,212,160,.2);border-radius:11px;background:linear-gradient(110deg,rgba(81,212,160,.09),rgba(255,255,255,.018))}
+.youtube-filter-note.active .youtube-mini-icon{width:25px;height:25px;display:grid;place-items:center;flex:none;border-radius:8px;background:rgba(255,57,76,.15);color:#ff8290}
+.youtube-filter-note.active>div{min-width:0;flex:1}
+.youtube-filter-note.active b,.youtube-filter-note.active small{display:block}
+.youtube-filter-note.active b{font-size:9px;color:#e6f4ec}
+.youtube-filter-note.active small{margin-top:3px;font-size:8px;color:var(--muted);line-height:1.4}
+.youtube-filter-note.active .status-pill{background:rgba(80,205,152,.12);color:#72d8a9}
+.update-settings-card{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:11px;border:1px solid rgba(var(--accent-rgb),.23);border-radius:13px;background:linear-gradient(115deg,rgba(var(--accent-rgb),.1),rgba(255,255,255,.025) 70%);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.update-settings-icon{width:31px;height:31px;display:grid;place-items:center;flex:none;border-radius:10px;background:rgba(var(--accent-rgb),.15);color:var(--accent);font-size:18px}
+.update-settings-copy{min-width:0;flex:1}
+.update-settings-copy b,.update-settings-copy small{display:block}
+.update-settings-copy b{font-size:9px;color:#f5f2f7}
+.update-settings-copy small{margin-top:4px;color:var(--muted);font-size:8px;line-height:1.4}
+#checkUpdatesButton{min-height:31px;padding:0 10px;flex:none;border:1px solid rgba(var(--accent-rgb),.28);border-radius:9px;background:rgba(var(--accent-rgb),.13);color:#ffe8eb;font-size:8px;font-weight:750;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+#checkUpdatesButton:hover:not(:disabled){transform:translateY(-1px);background:rgba(var(--accent-rgb),.22);border-color:rgba(var(--accent-rgb),.5)}
+#checkUpdatesButton:disabled{opacity:.55;cursor:wait}
+#checkUpdatesButton:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes nova-content-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.control-content:not([hidden]){animation:none}.theme-card,.wallpaper-card,.setting-row,.roundness-control,.filter-engine-card,.youtube-filter-note,.update-settings-card,#checkUpdatesButton{transition:none}}
