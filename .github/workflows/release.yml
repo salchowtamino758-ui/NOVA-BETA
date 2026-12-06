@@ -1,8 +1,6 @@
 name: Release NOVA BETA
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -15,10 +13,12 @@ jobs:
           node-version: 22
       - run: npm ci
       - name: Create a release tag from the package version
+        id: version
         shell: pwsh
         run: |
           $version = node -p "require('./package.json').version"
           $tag = "v$version"
+          "version=$version" >> $env:GITHUB_OUTPUT
           $existing = git ls-remote --tags origin "refs/tags/$tag"
           if ($existing) {
             $tagSha = ($existing -split '\s+')[0]
@@ -27,7 +27,40 @@ jobs:
             git tag $tag
             git push origin $tag
           }
-      - name: Build and publish installer plus update metadata
-        run: npm run dist -- --publish always
+      - name: Build installer and update metadata locally
+        run: npm run dist -- --publish never
+      - name: Stage and validate release assets
+        shell: pwsh
+        run: |
+          $version = node -p "require('./package.json').version"
+          $installer = Get-ChildItem 'outputs-nova' -File | Where-Object {
+            $_.Name -match "Setup-$([regex]::Escape($version))-x64\.exe$" -and $_.Name -notmatch '\.__uninstaller\.exe$'
+          } | Select-Object -First 1
+          if (-not $installer) {
+            Get-ChildItem 'outputs-nova' -File | Select-Object Name, Length
+            throw "Windows installer for version $version was not produced."
+          }
+          $feed = Join-Path 'outputs-nova' 'latest.yml'
+          if (-not (Test-Path $feed)) { throw "electron-builder did not produce outputs-nova/latest.yml." }
+          $installerName = "NOVA-BETA-Setup-$version-x64.exe"
+          $feedText = Get-Content $feed -Raw
+          if ($feedText -notmatch [regex]::Escape($installerName)) {
+            throw "latest.yml does not point to expected installer $installerName."
+          }
+          $blockmap = "$($installer.FullName).blockmap"
+          if (-not (Test-Path $blockmap)) { throw "Installer blockmap was not produced." }
+          New-Item -ItemType Directory -Force 'release-assets' | Out-Null
+          Copy-Item $installer.FullName "release-assets/$installerName"
+          Copy-Item $blockmap "release-assets/$installerName.blockmap"
+          Copy-Item $feed 'release-assets/latest.yml'
+          Get-ChildItem 'release-assets' -File | Select-Object Name, Length
+      - name: Publish installer and update feed to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          files: release-assets/*
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          generate_release_notes: true
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
