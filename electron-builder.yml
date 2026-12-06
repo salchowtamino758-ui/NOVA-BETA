@@ -1,0 +1,40 @@
+appId: de.nova.beta.browser
+productName: NOVA BETA
+executableName: NOVA BETA
+copyright: Copyright © 2026 NOVA BETA
+asar: true
+files:
+  - main.cjs
+  - preload.cjs
+  - renderer.js
+  - index.html
+  - styles.css
+  - chrome-overrides.css
+  - controls.html
+  - controls-renderer.js
+  - controls.css
+  - package.json
+  - assets/nova-beta.ico
+  - assets/nova-beta.png
+  - node_modules/**/*
+directories:
+  output: outputs-nova
+win:
+  icon: assets/nova-beta.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-Setup-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  runAfterFinish: false
+publish:
+  provider: github
+  owner: salchowtamino758-ui
+  repo: NOVA-BETA
+  releaseType: release
+

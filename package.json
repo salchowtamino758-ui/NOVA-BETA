@@ -1,0 +1,22 @@
+{
+  "name": "nova-beta",
+  "version": "0.6.0",
+  "productName": "NOVA BETA",
+  "description": "Dein eigener, anpassbarer Chromium-Browser.",
+  "author": "NOVA BETA",
+  "private": true,
+  "main": "main.cjs",
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3",
+    "cross-fetch": "^4.1.0",
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  }
+}

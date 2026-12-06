@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser-Steuerung</title>
+  <link rel="stylesheet" href="controls.css">
+</head>
+<body data-mode="adblock" data-theme="red">
+  <main class="controls-shell">
+    <header class="controls-header">
+      <div class="header-brand"><span class="header-mark">T</span><div><small>TEST BROWSER</small><b id="panelHeading">Schutzstatus</b></div></div>
+      <button id="closeControls" class="close-control" type="button" title="Schließen">×</button>
+    </header>
+    <nav class="mode-tabs" aria-label="Browser-Einstellungen">
+      <button data-mode-button="adblock" class="active" type="button"><span>◈</span> Schutz</button>
+      <button data-mode-button="appearance" type="button"><span>✦</span> Design</button>
+    </nav>
+
+    <section id="adblockContent" class="control-content">
+      <div class="panel-intro"><span class="intro-eyebrow">WEB-SCHUTZ</span><h1>Werbe- & Trackerschutz</h1><p>Kontrolliere den Schutz pro Seite und sieh, welche Filter aktiv sind.</p></div>
+      <div class="filter-engine-card"><span id="filterStateLed" class="filter-state-led loading"></span><div class="filter-engine-copy"><b id="filterStateTitle">Filterlisten werden geladen</b><small id="filterStateDetail">Einfache Schutzregeln sind aktiv</small></div><button id="filterRefreshButton" class="filter-refresh-button" type="button" title="Filterlisten aktualisieren">↻</button></div>
+      <div class="youtube-exempt"><span class="youtube-badge">▶</span><div><b>YouTube läuft normal</b><small>Werbe- und Trackerfilter sind dort aus. Auf anderen Seiten bleibt der Schutz aktiv.</small></div><span class="status-pill">AUSGENOMMEN</span></div>
+      <div class="site-protection"><div class="site-symbol">◇</div><div class="site-copy"><b id="siteProtectionTitle">Seitenschutz</b><small id="activeSite">Keine Website geöffnet</small></div><label class="switch"><input id="siteProtectionToggle" type="checkbox" checked><span></span></label></div>
+      <label class="setting-row"><span><b>Werbe- & Trackerschutz</b><small>Filterlisten und lokale Regeln</small></span><span class="switch"><input id="globalProtectionToggle" type="checkbox" checked><span></span></span></label>
+      <div class="section-eyebrow">ZUSÄTZLICHER SCHUTZ</div>
+      <label class="setting-row"><span><b>Pop-ups blocken</b><small>Unaufgeforderte neue Fenster verhindern</small></span><span class="switch"><input id="popupProtectionToggle" type="checkbox" checked><span></span></span></label>
+      <label class="setting-row"><span><b>Bekannte Werbe-Weiterleitungen</b><small>Verdächtige Werbeziele stoppen</small></span><span class="switch"><input id="redirectProtectionToggle" type="checkbox" checked><span></span></span></label>
+      <div class="stats-grid"><div><b id="siteBlockedCount">0</b><small>auf dieser Seite</small></div><div><b id="totalBlockedCount">0</b><small>in dieser Sitzung</small></div></div>
+      <div id="protectionEvents" class="event-count">0 Pop-ups · 0 Weiterleitungen verhindert</div>
+      <p class="panel-footnote">Die Filterlisten werden lokal gespeichert. Seitenadressen werden nicht an den Filterlisten-Anbieter gesendet. Der Verlauf wird von NOVA BETA nicht aufgezeichnet.</p>
+    </section>
+
+    <section id="appearanceContent" class="control-content" hidden>
+      <div class="panel-intro"><span class="intro-eyebrow">DEIN BROWSER · DEIN STIL</span><h1>Gestalte deinen Raum</h1><p>Änderungen werden sofort übernommen und lokal gespeichert.</p></div>
+      <div class="section-eyebrow">FARBTHEMEN</div>
+      <div class="themes">
+        <button class="theme-card active" data-theme="red" type="button"><span class="theme-swatch red"></span><b>Rot</b><small>Standard</small></button>
+        <button class="theme-card" data-theme="violet" type="button"><span class="theme-swatch violet"></span><b>Neon Violett</b><small>Kreativ</small></button>
+        <button class="theme-card" data-theme="cyan" type="button"><span class="theme-swatch cyan"></span><b>Arctic Cyan</b><small>Kühl & klar</small></button>
+        <button class="theme-card" data-theme="ember" type="button"><span class="theme-swatch ember"></span><b>Ember</b><small>Warm & ruhig</small></button>
+      </div>
+      <div class="section-eyebrow split-label"><span>EIGENE AKZENTFARBE</span><label class="accent-picker"><span id="accentPreview"></span><input id="customAccent" type="color" value="#ff4d5f" aria-label="Akzentfarbe"></label></div>
+      <div class="section-eyebrow">STARTSEITEN-HINTERGRUND</div>
+      <div class="wallpapers">
+        <button class="wallpaper-card active" data-wallpaper="aurora" type="button"><span class="wallpaper-swatch aurora"></span><b>Aurora</b></button>
+        <button class="wallpaper-card" data-wallpaper="matrix" type="button"><span class="wallpaper-swatch matrix"></span><b>Grid</b></button>
+        <button class="wallpaper-card" data-wallpaper="sunset" type="button"><span class="wallpaper-swatch sunset"></span><b>Sunset</b></button>
+        <button class="wallpaper-card" data-wallpaper="minimal" type="button"><span class="wallpaper-swatch minimal"></span><b>Minimal</b></button>
+      </div>
+      <div class="custom-wallpaper-controls"><button id="chooseWallpaper" class="custom-wallpaper-button" type="button">＋ Eigenes Bild auswählen</button><button id="removeWallpaper" class="custom-wallpaper-remove" type="button" hidden>Bild entfernen</button></div>
+      <small id="wallpaperImageStatus" class="wallpaper-image-status">JPG, PNG oder WebP · wird nur auf diesem Gerät gespeichert</small>
+      <div class="roundness-control"><label for="roundnessSlider"><span><b>Ecken abrunden</b><small>Tabs, Leisten und Karten</small></span><output id="roundnessValue">14 px</output></label><input id="roundnessSlider" type="range" min="0" max="24" step="1" value="14"></div>
+      <div class="section-eyebrow">OBERFLÄCHE & STARTSEITE</div>
+      <div class="appearance-list">
+        <label class="setting-row"><span><b>Leuchteffekte</b><small>Farbglanz und Hover-Effekte</small></span><span class="switch"><input id="toggleGlow" type="checkbox" checked><span></span></span></label>
+        <label class="setting-row"><span><b>Ruhige Bewegung</b><small>Animationen reduzieren</small></span><span class="switch"><input id="toggleMotion" type="checkbox"><span></span></span></label>
+        <label class="setting-row"><span><b>Kompakte Werkzeugleiste</b><small>Mehr Platz für Webseiten</small></span><span class="switch"><input id="toggleCompact" type="checkbox"><span></span></span></label>
+        <label class="setting-row"><span><b>Seitenleiste anzeigen</b><small>Navigation links</small></span><span class="switch"><input id="toggleSidebar" type="checkbox" checked><span></span></span></label>
+        <label class="setting-row"><span><b>Uhr auf der Startseite</b><small>Uhrzeit und Datum</small></span><span class="switch"><input id="toggleClock" type="checkbox"><span></span></span></label>
+        <label class="setting-row"><span><b>Schnellzugriffe anzeigen</b><small>Google, YouTube und eigene Links</small></span><span class="switch"><input id="toggleShortcuts" type="checkbox" checked><span></span></span></label>
+        <label class="setting-row"><span><b>Infokarten anzeigen</b><small>Schutzstatus und Hinweise</small></span><span class="switch"><input id="toggleHomeCards" type="checkbox" checked><span></span></span></label>
+      </div>
+      <p class="panel-footnote">Farben, Hintergründe, Effekte, Leiste und Startseite kannst du jederzeit ändern.</p>
+    </section>
+  </main>
+  <script src="controls-renderer.js"></script>
+</body>
+</html>

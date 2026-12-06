@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA BETA</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chrome-overrides.css">
+</head>
+<body data-theme="red">
+  <div class="nova-intro" id="novaIntro" aria-hidden="true"><img src="assets/nova-beta.png" alt=""><span>NOVA BETA</span><small>DEIN BROWSER STARTET</small><i></i></div>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand-mark" title="NOVA BETA"><img src="assets/nova-beta.png" alt="NOVA BETA"></div>
+      <button class="rail-button selected" id="startButton" title="Startseite"><span>⌂</span><small>Start</small></button>
+      <button class="rail-button" id="bookmarksButton" title="Lesezeichen"><span>☆</span><small>Favoriten</small></button>
+      <button class="rail-button" id="historyButton" title="Suchverlauf"><span>◷</span><small>Verlauf</small></button>
+      <button class="rail-button social-shortcut spotify-shortcut" id="spotifyButton" title="Spotify Web Player öffnen"><span>♫</span><small>Spotify</small></button>
+      <button class="rail-button social-shortcut whatsapp-shortcut" id="whatsappButton" title="WhatsApp Web öffnen"><span>◉</span><small>WhatsApp</small></button>
+      <div id="customSidebarLinks" class="rail-shortcuts"></div>
+      <button class="rail-button sidebar-add-button" id="addSidebarShortcut" title="Website oder aktuellen Tab zur Seitenleiste hinzufügen"><span>＋</span><small>Hinzufügen</small></button>
+      <div class="rail-line"></div>
+      <button class="rail-button owner-button" id="ownerButton" title="Owner Panel"><span>♙</span><small>Owner</small></button>
+      <button class="rail-button" id="modsButton" title="Themes und Mods"><span>✦</span><small>Themes</small></button>
+      <button class="rail-button" id="vpnButton" title="VPN-Verbindung"><span>◉</span><small>VPN</small></button>
+      <button class="rail-button" id="gameBoostButton" title="Spielemodus"><span>⚡</span><small>Booster</small></button>
+      <button class="rail-button" id="gameStatsButton" title="Spiele- und PC-Leistung"><span>▤</span><small>Leistung</small></button>
+      <div class="rail-spacer"></div>
+      <div class="privacy-mark" title="Webseiten erhalten keine App-Rechte">●</div>
+      <button class="avatar profile-avatar" id="profileAvatar" type="button" title="Profil öffnen" aria-label="Profil öffnen">
+        <img id="profileAvatarImage" alt="" hidden><span id="profileAvatarInitials">TB</span>
+        <svg class="profile-dragon-art" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="dragonInk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd5ea"/><stop offset=".5" stop-color="#f28ab7"/><stop offset="1" stop-color="#bd77ff"/></linearGradient></defs><path class="dragon-body dragon-one" d="M16 33c6-17 22-24 37-17 10 4 12 13 6 19-6 6-16 2-14-5 1-4 5-6 9-4-8-7-20-3-25 6-7 12-2 25 11 28 13 3 23-5 25-17"/><path class="dragon-head" d="m62 43 7-9-1 8 8-3-5 8-9 2m-2-6 6 1m-5-6 1-7-6 4"/><path class="dragon-body dragon-two" d="M84 67c-6 17-22 24-37 17-10-4-12-13-6-19 6-6 16-2 14 5-1 4-5 6-9 4 8 7 20 3 25-6 7-12 2-25-11-28-13-3-23 5-25 17"/><path class="dragon-head second" d="m38 57-7 9 1-8-8 3 5-8 9-2m2 6-6-1m5 6-1 7 6-4"/></svg>
+        <i class="sakura-petal petal-one" aria-hidden="true">✿</i><i class="sakura-petal petal-two" aria-hidden="true">✿</i><i class="sakura-petal petal-three" aria-hidden="true">✿</i>
+      </button>
+    </aside>
+    <main class="main-panel">
+      <header class="tabbar">
+        <div class="window-brand"><span class="brand-dot"></span><span>NOVA <b>BETA</b></span></div>
+        <div class="tabs-row" id="tabsRow"></div>
+        <button class="new-tab" id="newTab" title="Neuer Tab (Ctrl+T)">+</button>
+        <div class="window-controls" aria-label="Fenstersteuerung">
+          <button id="windowMinimize" class="window-control" type="button" title="Minimieren" aria-label="Minimieren">−</button>
+          <button id="windowMaximize" class="window-control" type="button" title="Maximieren oder wiederherstellen" aria-label="Maximieren oder wiederherstellen">□</button>
+          <button id="windowClose" class="window-control close-window" type="button" title="Browser schließen" aria-label="Browser schließen">×</button>
+        </div>
+      </header>
+      <section class="toolbar">
+        <div class="nav-controls">
+          <button id="back" class="icon-button" title="Zurück (Alt+←)">‹</button>
+          <button id="forward" class="icon-button" title="Vorwärts (Alt+→)">›</button>
+          <button id="reload" class="icon-button" title="Neu laden (Ctrl+R)">↻</button>
+        </div>
+        <button id="home" class="icon-button home-button" title="Zur Startseite">⌂</button>
+        <button id="vpnToolbarButton" class="vpn-toolbar-button" type="button" title="VPN-Verbindung öffnen" aria-label="VPN-Verbindung öffnen">◉ VPN</button>
+        <form id="searchForm" class="address-wrap">
+          <span class="secure-icon">🔒</span>
+          <input id="address" autocomplete="off" spellcheck="false" placeholder="Suchen oder Adresse eingeben  ·  Ctrl+L">
+          <button id="bookmarkCurrent" class="address-star" type="button" title="Lesezeichen hinzufügen">☆</button>
+          <button class="address-action" type="submit" title="Öffnen">↵</button>
+        </form>
+        <button id="updateButton" class="update-button" aria-live="polite" aria-atomic="true" hidden></button>
+        <button id="adblockToggle" class="adblock-toggle" type="button" aria-pressed="true" title="Werbeblocker wird geladen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.8 8.1-7 10-4.2-1.9-7-5.3-7-10V6l7-3Zm-3.2 9.1 2.1 2.1 4.4-4.7"/></svg>
+          <span id="adblockCount" class="adblock-count">0</span>
+        </button>
+        <button id="fullscreenButton" class="icon-button fullscreen-button" type="button" title="Vollbild umschalten (F11)" aria-label="Vollbild umschalten">⛶</button>
+        <button id="themeToggle" class="profile-button" title="Darstellung anpassen">✦</button>
+      </section>
+      <section class="welcome" id="welcome">
+        <img id="customWallpaperImage" class="custom-wallpaper-image" alt="Eigener Hintergrund" hidden>
+        <div class="custom-wallpaper-overlay" aria-hidden="true"></div>
+        <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+        <div class="welcome-content">
+          <div class="welcome-heading">
+            <div id="homeClock" class="home-clock" hidden><b id="clockTime">00:00</b><span id="clockDate">—</span></div>
+            <div class="eyebrow"><span class="pulse"></span> NOVA BETA · INTERNET</div>
+            <h1>NOVA BETA<br><em>Internet</em></h1>
+            <p>Suche im Web oder öffne eine beliebige Internetadresse.</p>
+            <form id="heroSearch" class="hero-search"><span class="search-glyph">⌕</span><input id="heroAddress" placeholder="Suchbegriff oder Webadresse …" autocomplete="off"><button type="submit">Suchen <b>↗</b></button></form>
+            <div class="shortcut-hint">Tipp: <kbd>Ctrl</kbd> + <kbd>L</kbd> springt direkt zur Adressleiste</div>
+          </div>
+          <div class="home-lower">
+            <div class="section-label"><span>DEINE SCHNELLZUGRIFFE</span><button class="quiet-link" id="editShortcuts">Darstellung anpassen <b>↗</b></button></div>
+            <div class="quick-links">
+              <button data-url="https://www.google.com"><span class="site-icon google-icon">G</span><span>Google</span><i>↗</i></button>
+              <button data-url="https://www.youtube.com"><span class="site-icon youtube-icon">▶</span><span>YouTube</span><i>↗</i></button>
+              <button data-url="https://www.wikipedia.org"><span class="site-icon wiki-icon">W</span><span>Wikipedia</span><i>↗</i></button>
+              <button id="addShortcut"><span class="site-icon add-icon">＋</span><span>Hinzufügen</span><i></i></button>
+            </div>
+            <div class="bottom-row">
+              <article class="mini-card"><span class="mini-icon shield">◈</span><div><b>Dein Browser bleibt bei dir</b><small>Deine Daten bleiben lokal auf diesem Gerät.</small></div><span class="status-dot"></span></article>
+              <article class="mini-card"><span class="mini-icon spark">✦</span><div><b id="adblockStatusTitle">Werbeblocker aktiv</b><small id="adblockStatusDetail">Bekannte Werbe- und Trackingdomains</small></div><span class="mini-arrow">↗</span></article>
+            </div>
+          </div>
+        </div>
+        <footer class="welcome-footer"><span><b>NOVA BETA</b> <i>·</i> VERSION 0.6.0</span><span>WEB-SUCHE MIT GOOGLE</span></footer>
+      </section>
+      <section class="floating-panel" id="modPanel" hidden>
+        <div class="panel-heading"><div><small>DEIN BROWSER · DEIN STIL</small><h2>Gestalte deinen Raum</h2></div><button class="close-panel" data-close="modPanel">×</button></div>
+        <p>Änderungen werden direkt übernommen und lokal gespeichert.</p>
+        <div class="themes">
+          <button class="theme-card active" data-theme="red"><span class="swatch red"></span><b>Rot</b><small>Standard</small></button>
+          <button class="theme-card" data-theme="violet"><span class="swatch violet"></span><b>Neon Violett</b><small>Kreativ</small></button>
+          <button class="theme-card" data-theme="cyan"><span class="swatch cyan"></span><b>Arctic Cyan</b><small>Kühl & klar</small></button>
+          <button class="theme-card" data-theme="ember"><span class="swatch ember"></span><b>Ember</b><small>Warm & ruhig</small></button>
+        </div>
+        <div class="customizer-divider"><span>DEINE AKZENTFARBE</span><label class="accent-picker"><span id="accentPreview" class="accent-preview"></span><span>Eigene Farbe</span><input id="customAccent" type="color" value="#ff4d5f" aria-label="Eigene Akzentfarbe auswählen"></label></div>
+        <div class="customizer-divider"><span>STARTSEITEN-HINTERGRUND</span></div>
+        <div class="wallpaper-options">
+          <button class="wallpaper-card active" data-wallpaper="aurora"><span class="wallpaper-swatch aurora"></span><b>Aurora</b></button>
+          <button class="wallpaper-card" data-wallpaper="matrix"><span class="wallpaper-swatch matrix"></span><b>Grid</b></button>
+          <button class="wallpaper-card" data-wallpaper="sunset"><span class="wallpaper-swatch sunset"></span><b>Sunset</b></button>
+          <button class="wallpaper-card" data-wallpaper="minimal"><span class="wallpaper-swatch minimal"></span><b>Minimal</b></button>
+        </div>
+        <div class="custom-wallpaper-controls"><button id="chooseWallpaper" class="custom-wallpaper-button" type="button">＋ Eigenes Bild auswählen</button><button id="removeWallpaper" class="custom-wallpaper-remove" type="button" hidden>Bild entfernen</button></div>
+        <div class="roundness-control"><label for="uiRoundnessSlider"><span><b>Ecken abrunden</b><small>Tabs, Leisten und Karten</small></span><output id="uiRoundnessValue">14 px</output></label><input id="uiRoundnessSlider" type="range" min="0" max="24" step="1" value="14"></div>
+        <small id="wallpaperImageStatus" class="wallpaper-image-status">JPG, PNG oder WebP · wird nur auf diesem Gerät gespeichert</small>
+        <div class="customizer-divider"><span>OBERFLÄCHE & STARTSEITE</span></div>
+        <div class="appearance-options">
+          <label class="appearance-option"><span><b>Leuchteffekte</b><small>Farbglanz und Hover-Effekte</small></span><span class="switch"><input id="toggleGlow" type="checkbox" checked><span></span></span></label>
+          <label class="appearance-option"><span><b>Ruhige Bewegung</b><small>Animationen reduzieren</small></span><span class="switch"><input id="toggleMotion" type="checkbox"><span></span></span></label>
+          <label class="appearance-option"><span><b>Kompakte Werkzeugleiste</b><small>Mehr Platz für Webseiten</small></span><span class="switch"><input id="toggleCompact" type="checkbox"><span></span></span></label>
+          <label class="appearance-option"><span><b>Seitenleiste anzeigen</b><small>Navigation links einblenden</small></span><span class="switch"><input id="toggleSidebar" type="checkbox" checked><span></span></span></label>
+          <label class="appearance-option"><span><b>Uhr auf der Startseite</b><small>Uhrzeit und Datum anzeigen</small></span><span class="switch"><input id="toggleClock" type="checkbox"><span></span></span></label>
+          <label class="appearance-option"><span><b>Schnellzugriffe anzeigen</b><small>Google, YouTube und eigene Links</small></span><span class="switch"><input id="toggleShortcuts" type="checkbox" checked><span></span></span></label>
+          <label class="appearance-option"><span><b>Infokarten anzeigen</b><small>Schutzstatus und Browserhinweise</small></span><span class="switch"><input id="toggleHomeCards" type="checkbox" checked><span></span></span></label>
+        </div>
+        <div class="panel-note">Farben, Effekte, Leiste, Uhr und Startseitenelemente sind hier direkt einstellbar. Webseiten erhalten durch diese Optionen keine zusätzlichen Rechte.</div>
+      </section>
+      <section class="floating-panel profile-panel" id="profilePanel" hidden aria-label="Profil bearbeiten">
+        <div class="panel-heading"><div><small>LOKALES BROWSERPROFIL</small><h2>Dein Profil</h2></div><button class="close-panel" data-close="profilePanel" aria-label="Schließen">×</button></div>
+        <form id="profileEditForm" class="profile-edit-form">
+          <div class="profile-edit-head"><div class="profile-editor-avatar profile-image-shell" id="profileEditorAvatar"><img id="profileEditorImage" alt="" hidden><span id="profileEditorInitials">TB</span><svg class="profile-dragon-art" viewBox="0 0 100 100" aria-hidden="true"><path class="dragon-body dragon-one" d="M16 33c6-17 22-24 37-17 10 4 12 13 6 19-6 6-16 2-14-5 1-4 5-6 9-4-8-7-20-3-25 6-7 12-2 25 11 28 13 3 23-5 25-17"/><path class="dragon-head" d="m62 43 7-9-1 8 8-3-5 8-9 2m-2-6 6 1m-5-6 1-7-6 4"/><path class="dragon-body dragon-two" d="M84 67c-6 17-22 24-37 17-10-4-12-13-6-19 6-6 16-2 14 5-1 4-5 6-9 4 8 7 20 3 25-6 7-12 2-25-11-28-13-3-23 5-25 17"/><path class="dragon-head second" d="m38 57-7 9 1-8-8 3 5-8 9-2m2 6-6-1m5 6-1 7 6-4"/></svg><i class="sakura-petal petal-one">✿</i><i class="sakura-petal petal-two">✿</i><i class="sakura-petal petal-three">✿</i></div><div><b id="profileEditorName">Mein Profil</b><small>Deine Angaben bleiben auf diesem Gerät.</small></div></div>
+          <button id="editProfilePictureButton" class="history-action" type="button">Profilbild ändern</button>
+          <div class="profile-edit-fields"><label>Vorname<input id="editFirstName" maxlength="32" required></label><label>Nachname<input id="editLastName" maxlength="32" required></label><label>Alter<input id="editAge" type="number" min="1" max="120" required></label></div>
+          <div class="section-eyebrow">PASSWORT ÄNDERN · OPTIONAL</div>
+          <div class="profile-edit-fields profile-password-fields"><label>Aktuelles Passwort<input id="editCurrentPassword" type="password" autocomplete="current-password"></label><label>Neues Passwort<input id="editNewPassword" type="password" minlength="8" autocomplete="new-password"></label><label>Neues Passwort wiederholen<input id="editConfirmPassword" type="password" minlength="8" autocomplete="new-password"></label></div>
+          <div id="profileEditStatus" class="history-status" role="status" aria-live="polite"></div>
+          <button class="history-action primary profile-save-button" type="submit">Änderungen speichern</button>
+        </form>
+        <section id="profileFrameSection" class="profile-frame-section" hidden>
+          <div class="section-eyebrow">PROFILRAHMEN</div>
+          <button id="sakuraDragonOption" class="profile-frame-option" type="button" aria-pressed="false"><div class="profile-frame-preview profile-image-shell sakura-dragon-frame"><span>桜</span><svg class="profile-dragon-art" viewBox="0 0 100 100" aria-hidden="true"><path class="dragon-body dragon-one" d="M16 33c6-17 22-24 37-17 10 4 12 13 6 19-6 6-16 2-14-5 1-4 5-6 9-4-8-7-20-3-25 6-7 12-2 25 11 28 13 3 23-5 25-17"/><path class="dragon-head" d="m62 43 7-9-1 8 8-3-5 8-9 2m-2-6 6 1m-5-6 1-7-6 4"/><path class="dragon-body dragon-two" d="M84 67c-6 17-22 24-37 17-10-4-12-13-6-19 6-6 16-2 14 5-1 4-5 6-9 4 8 7 20 3 25-6 7-12 2-25-11-28-13-3-23 5-25 17"/><path class="dragon-head second" d="m38 57-7 9 1-8-8 3 5-8 9-2m2 6-6-1m5 6-1 7 6-4"/></svg><i class="sakura-petal petal-one">✿</i><i class="sakura-petal petal-two">✿</i><i class="sakura-petal petal-three">✿</i></div><span><b>Sakura-Drache</b><small>Schwebende Drachen und Kirschblüten</small></span><strong id="profileFrameSelectionLabel">Auswählen</strong></button>
+          <div id="profileFrameStatus" class="history-status" role="status" aria-live="polite"></div>
+        </section>
+        <button id="logoutProfileButton" class="history-action danger profile-logout-button" type="button">Abmelden</button>
+      </section>
+      <section class="floating-panel sidebar-add-panel" id="sidebarAddPanel" hidden aria-label="Zur Seitenleiste hinzufügen">
+        <div class="panel-heading"><div><small>DEINE SEITENLEISTE</small><h2>Seite oder Tab hinzufügen</h2></div><button class="close-panel" data-close="sidebarAddPanel" aria-label="Schließen">×</button></div>
+        <p>Heft die aktuelle Website an oder füge eine eigene Internetadresse hinzu.</p>
+        <div class="sidebar-pin-card"><div><b id="sidebarCurrentTabTitle">Kein aktiver Website-Tab</b><small id="sidebarCurrentTabUrl">Öffne zuerst eine Website.</small></div><button id="pinCurrentTab" class="history-action primary" type="button" disabled>Tab anheften</button></div>
+        <form id="sidebarSiteForm" class="history-form">
+          <label for="sidebarSiteTitle">Name in der Seitenleiste</label><input id="sidebarSiteTitle" maxlength="18" required placeholder="Zum Beispiel Nachrichten">
+          <label for="sidebarSiteUrl">Internetadresse</label><input id="sidebarSiteUrl" maxlength="2048" required placeholder="beispiel.de">
+          <button class="history-action primary" type="submit">Website hinzufügen</button>
+        </form>
+        <div id="sidebarSiteStatus" class="history-status" role="status" aria-live="polite"></div>
+        <small class="history-note">Eintrag entfernen: mit der rechten Maustaste auf das Symbol in der Seitenleiste klicken.</small>
+      </section>
+      <section class="floating-panel owner-panel" id="ownerPanel" hidden aria-label="Owner Panel"><div class="panel-heading"><div><small>NOVA BETA · LOKALER OWNER</small><h2>Owner Panel</h2></div><button class="close-panel" data-close="ownerPanel" aria-label="Schließen">×</button></div><p>Lokale Profilverwaltung für diesen PC. Globale Sperren über mehrere Geräte brauchen einen zentralen Kontodienst.</p><div id="ownerProfileSummary" class="history-status">Profilstatus wird geladen</div><form id="ownerUnlockForm" class="history-form"><label for="ownerPassword">Profilpasswort bestätigen</label><input id="ownerPassword" type="password" autocomplete="current-password" required><button class="history-action primary" type="submit">Owner-Zugriff öffnen</button></form><button id="ownerBanButton" class="history-action danger" type="button" disabled>Profil auf diesem PC sperren</button><button id="ownerUnbanButton" class="history-action" type="button" disabled>Profil entsperren</button><div id="ownerStatus" class="history-status" role="status" aria-live="polite"></div></section>
+      <section class="floating-panel adblock-panel" id="adblockPanel" hidden aria-label="Werbe- und Trackerschutz">
+        <div class="panel-heading"><div><small>SCHUTZSTATUS</small><h2 id="adblockSiteTitle">Werbe- & Trackerschutz</h2></div><button class="close-panel" data-close="adblockPanel" aria-label="Schließen">×</button></div>
+        <div class="filter-engine-card"><span id="filterStateLed" class="filter-state-led loading"></span><div class="filter-engine-copy"><b id="filterStateTitle">Filterlisten werden geladen</b><small id="filterStateDetail">Einfache Schutzregeln sind aktiv</small></div><button id="filterRefreshButton" class="filter-refresh-button" type="button" title="Filterlisten jetzt aktualisieren">↻ <span>Aktualisieren</span></button></div>
+        <div class="youtube-filter-note"><span class="youtube-mini-icon">▶</span><div><b>YouTube läuft normal</b><small>Der Werbe- und Trackerschutz wird auf YouTube ausgesetzt. Andere Webseiten werden weiter gefiltert.</small></div></div>
+        <div class="protection-summary"><span class="protection-shield">◇</span><div><b id="adblockSiteStatus">Schutz für diese Seite</b><small id="adblockSiteHost">Keine Website geöffnet</small></div><label class="switch"><input id="siteProtectionToggle" type="checkbox" checked><span></span></label></div>
+        <div class="protection-row"><div><b>Werbe- & Trackerschutz</b><small>Bekannte Werbe-/Tracker-Domains</small></div><label class="switch"><input id="globalProtectionToggle" type="checkbox" checked><span></span></label></div>
+        <div class="protection-section">POP-UP-SCHUTZ</div>
+        <div class="protection-row"><div><b>Pop-ups blocken</b><small>Neue Fenster werden standardmäßig verhindert</small></div><label class="switch"><input id="popupProtectionToggle" type="checkbox" checked><span></span></label></div>
+        <div class="protection-row"><div><b>Werbe-Weiterleitungen blocken</b><small>Bekannte Werbe-/Tracker-Ziele</small></div><label class="switch"><input id="redirectProtectionToggle" type="checkbox" checked><span></span></label></div>
+        <div class="protection-stats"><div><b id="siteBlockedCount">0</b><small>auf dieser Seite</small></div><div><b id="totalBlockedCount">0</b><small>insgesamt blockiert</small></div></div>
+        <div id="protectionEvents" class="protection-events">0 Pop-ups · 0 Werbe-Weiterleitungen verhindert</div>
+        <div class="protection-footnote">YouTube wird vom Werbe- und Trackerschutz ausgenommen, damit Videos und Anzeigen normal laden. Der Schutz bleibt auf anderen Websites aktiv. Der Verlauf wird von dieser App nicht aufgezeichnet.</div>
+      </section>
+      <section class="floating-panel vpn-panel" id="vpnPanel" hidden aria-label="VPN-Verbindung">
+        <div class="panel-heading"><div><small>NOVA BETA</small><h2>VPN-Verbindung</h2></div><button class="close-panel" data-close="vpnPanel" aria-label="Schließen">×</button></div>
+        <p>Verbinde den ganzen PC über WireGuard. Dafür brauchst du WireGuard für Windows und eine VPN-Konfigurationsdatei (.conf) von einem Anbieter.</p>
+        <div class="vpn-status-card"><span id="vpnStateLed" class="vpn-state-led"></span><div><b id="vpnStateTitle">Status wird geprüft</b><small id="vpnStateDetail">Deine Konfiguration bleibt auf diesem Gerät.</small></div></div>
+        <button id="vpnConnectButton" class="vpn-action primary" type="button">Konfiguration auswählen & verbinden</button>
+        <button id="vpnDisconnectButton" class="vpn-action" type="button" hidden>VPN trennen</button>
+        <button id="vpnWireGuardLink" class="vpn-help-link" type="button">WireGuard für Windows installieren ↗</button>
+        <button id="vpnConfigHelpLink" class="vpn-help-link" type="button">Kostenlose WireGuard-Konfiguration erhalten ↗</button>
+        <div class="panel-note">Beim ersten Verbinden fragt Windows nach Administratorrechten. Der Tunnel gilt systemweit. Wenn er getrennt wird, nutzt Windows wieder die normale Internetverbindung; ein Kill Switch ist nicht enthalten.</div>
+      </section>
+      <section class="floating-panel game-boost-panel" id="gameBoostPanel" hidden aria-label="Spielemodus">
+        <div class="panel-heading"><div><small>WINDOWS-LEISTUNG</small><h2>Game Booster</h2></div><button class="close-panel" data-close="gameBoostPanel" aria-label="Schließen">×</button></div>
+        <p>Schaltet den vorhandenen Windows-Energiesparplan auf Höchstleistung und setzt ihn beim Ausschalten wieder zurück.</p>
+        <div class="game-boost-status"><span id="gameBoostLed" class="game-boost-led"></span><div><b id="gameBoostTitle">Status wird geprüft</b><small id="gameBoostDetail">Leistungsänderungen bleiben rückgängig machbar.</small></div></div>
+        <button id="gameBoostToggle" class="game-boost-action" type="button">Spielemodus aktivieren</button>
+        <button id="openGameModeSettings" class="vpn-help-link" type="button">Windows-Spielmodus öffnen ↗</button>
+        <div class="panel-note">Höchstleistung kann Stromverbrauch, Lüfter und Wärme erhöhen. Das Menü verspricht keine bestimmte FPS-Zahl. Beim normalen Schließen des Browsers wird der vorherige Energiesparplan wiederhergestellt.</div>
+      </section>
+      <section class="floating-panel game-stats-panel" id="gameStatsPanel" hidden aria-label="Spiele- und PC-Leistung">
+        <div class="panel-heading"><div><small>LIVE-ÜBERSICHT</small><h2>Spiel & PC-Leistung</h2></div><button class="close-panel" data-close="gameStatsPanel" aria-label="Schließen">×</button></div>
+        <p>Werte werden lokal auf diesem PC gemessen und alle paar Sekunden aktualisiert.</p>
+        <div class="stats-tiles">
+          <article class="stats-tile"><small>CPU GESAMT</small><b id="perfCpu">--</b><span>Auslastung</span></article>
+          <article class="stats-tile"><small>ARBEITSSPEICHER</small><b id="perfMemory">--</b><span id="perfMemoryDetail">Belegt</span></article>
+          <article class="stats-tile"><small>GPU</small><b id="perfGpu">--</b><span id="perfGpuDetail">Auslastung</span></article>
+          <article class="stats-tile"><small>GRAFIKSPEICHER</small><b id="perfVram">--</b><span id="perfVramDetail">Belegt</span></article>
+        </div>
+        <div class="perf-gpu-name" id="perfGpuName">Grafikkarte wird ermittelt …</div>
+        <div class="game-current-card"><small>SPIELPROZESS</small><b id="currentGameName">Kein Spiel ausgewählt</b><span id="currentGameDetail">Wähle ein laufendes Fenster aus der Liste.</span></div>
+        <div class="game-list-heading"><span>LAUFENDE SPIELE & FENSTER</span><button id="refreshGameStats" type="button" title="Jetzt aktualisieren">↻</button></div>
+        <div id="gameProcessList" class="game-process-list"><div class="game-list-empty">Lade laufende Fenster …</div></div>
+        <div class="panel-note">CPU- und RAM-Werte sind Systemmessungen. GPU-Werte werden über den Grafiktreiber abgerufen. FPS und CPU-Temperatur werden hier nicht gemessen.</div>
+      </section>
+      <section class="floating-panel bookmark-panel" id="bookmarkPanel" hidden>
+        <div class="panel-heading"><div><small>GESPEICHERT</small><h2>Deine Lesezeichen</h2></div><button class="close-panel" data-close="bookmarkPanel">×</button></div>
+        <div id="bookmarkList" class="bookmark-list"></div>
+        <div class="panel-note">Lesezeichen werden nur auf diesem Gerät gespeichert.</div>
+      </section>
+      <section class="floating-panel history-panel" id="historyPanel" hidden aria-label="Suchverlauf">
+        <div class="panel-heading"><div><small>PRIVAT AUF DIESEM GERÄT</small><h2>Suchverlauf</h2></div><button class="close-panel" data-close="historyPanel" aria-label="Schließen">×</button></div>
+        <div id="historySetup" class="history-gate" hidden>
+          <p>Lege ein Passwort fest. Der Verlauf wird verschlüsselt gespeichert und muss nach jedem Browserstart entsperrt werden. Neue Seiten werden nur bei entsperrtem Verlauf gespeichert.</p>
+          <form id="historySetupForm" class="history-form">
+            <label for="historyNewPassword">Neues Verlauf-Passwort</label>
+            <input id="historyNewPassword" type="password" minlength="8" maxlength="1024" autocomplete="new-password" required placeholder="Mindestens 8 Zeichen">
+            <button class="history-action primary" type="submit">Passwort festlegen</button>
+          </form>
+          <small class="history-note">Das Passwort wird nicht gespeichert. Wenn du es vergisst, kann der Verlauf nicht wiederhergestellt werden.</small>
+        </div>
+        <div id="historyUnlock" class="history-gate" hidden>
+          <p>Gib dein Passwort ein, um den verschlüsselten Verlauf zu öffnen.</p>
+          <form id="historyUnlockForm" class="history-form">
+            <label for="historyPassword">Verlauf-Passwort</label>
+            <input id="historyPassword" type="password" maxlength="1024" autocomplete="current-password" required placeholder="Passwort">
+            <button class="history-action primary" type="submit">Verlauf entsperren</button>
+          </form>
+          <button id="historyResetButton" class="history-action danger" type="button">Passwort vergessen? Verlauf zurücksetzen</button>
+        </div>
+        <div id="historyContent" class="history-content" hidden>
+          <div class="history-actions"><button id="historyLockButton" class="history-action" type="button">Sperren</button><button id="historyClearButton" class="history-action danger" type="button">Verlauf löschen</button></div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+        <div id="historyStatus" class="history-status" role="status" aria-live="polite"></div>
+      </section>
+      <div class="status-toast" id="statusToast" hidden></div>
+    </main>
+  </div>
+  <section id="profileGate" class="profile-gate" aria-labelledby="profileHeading">
+    <div class="profile-card">
+      <div class="profile-mark"><img src="assets/nova-beta.png" alt="NOVA BETA"></div>
+      <span class="profile-eyebrow">NOVA BETA</span>
+      <h1 id="profileHeading">Erstelle dein Browserprofil</h1>
+      <p id="profileGateCopy">Richte dein lokales Profil ein. Name, Alter, Passwort und Profilbild werden nur auf diesem PC gespeichert.</p>
+      <div id="profileSetupAvatar" class="profile-setup-avatar profile-image-shell"><img id="profileSetupImage" alt="" hidden><span id="profileSetupInitials">TB</span></div>
+      <button id="chooseSetupProfilePicture" class="history-action profile-picture-button" type="button">Profilbild auswählen</button>
+      <form id="profileCreateForm" class="profile-gate-form">
+        <div class="profile-edit-fields"><label>Vorname<input id="createFirstName" maxlength="32" autocomplete="given-name" required></label><label>Nachname<input id="createLastName" maxlength="32" autocomplete="family-name" required></label><label>Alter<input id="createAge" type="number" min="1" max="120" required></label></div>
+        <label class="profile-wide-field">Passwort<input id="createPassword" type="password" minlength="8" maxlength="1024" autocomplete="new-password" required placeholder="Mindestens 8 Zeichen"></label>
+        <label class="profile-wide-field">Passwort wiederholen<input id="createPasswordConfirm" type="password" minlength="8" maxlength="1024" autocomplete="new-password" required></label>
+        <button class="profile-submit" type="submit">Profil erstellen und starten <span>↗</span></button>
+      </form>
+      <form id="profileLoginForm" class="profile-gate-form" hidden>
+        <label class="profile-wide-field">Passwort<input id="loginProfilePassword" type="password" maxlength="1024" autocomplete="current-password" required placeholder="Dein Profilpasswort"></label>
+        <button class="profile-submit" type="submit">Anmelden und starten <span>↗</span></button>
+      </form>
+      <div id="profileStatus" class="profile-status" role="status" aria-live="polite"></div>
+      <button id="gateOwnerButton" class="history-action" type="button">Lokales Owner Panel öffnen</button>
+      <small>Deine Angaben bleiben auf diesem PC und werden nicht an besuchte Websites übertragen. Das Passwort wird nicht im Klartext gespeichert.</small>
+    </div>
+  </section>
+  <script src="renderer.js"></script>
+</body>
+</html>
+
