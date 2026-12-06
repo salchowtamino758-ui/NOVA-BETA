@@ -8,7 +8,7 @@ const themeColors = { red: '#ff4d5f', violet: '#a88bff', cyan: '#63ddd6', ember:
 function setMode(nextMode) {
   mode = nextMode === 'appearance' ? 'appearance' : 'adblock';
   document.body.dataset.mode = mode;
-  $('panelHeading').textContent = mode === 'appearance' ? 'Dein Design' : 'Schutzstatus';
+  $('panelHeading').textContent = mode === 'appearance' ? 'Designstudio' : 'Schutzstatus';
   $('adblockContent').hidden = mode !== 'adblock';
   $('appearanceContent').hidden = mode !== 'appearance';
   document.querySelectorAll('[data-mode-button]').forEach(button => button.classList.toggle('active', button.dataset.modeButton === mode));
