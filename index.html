@@ -94,7 +94,7 @@
             </div>
           </div>
         </div>
-        <footer class="welcome-footer"><span><b>NOVA BETA</b> <i>·</i> VERSION 0.6.1</span><span>WEB-SUCHE MIT GOOGLE</span></footer>
+        <footer class="welcome-footer"><span><b>NOVA BETA</b> <i>·</i> VERSION 0.7.0</span><span>WEB-SUCHE MIT GOOGLE</span></footer>
       </section>
       <section class="floating-panel" id="modPanel" hidden>
         <div class="panel-heading"><div><small>DEIN BROWSER · DEIN STIL</small><h2>Gestalte deinen Raum</h2></div><button class="close-panel" data-close="modPanel">×</button></div>
@@ -162,7 +162,7 @@
       <section class="floating-panel adblock-panel" id="adblockPanel" hidden aria-label="Werbe- und Trackerschutz">
         <div class="panel-heading"><div><small>SCHUTZSTATUS</small><h2 id="adblockSiteTitle">Werbe- & Trackerschutz</h2></div><button class="close-panel" data-close="adblockPanel" aria-label="Schließen">×</button></div>
         <div class="filter-engine-card"><span id="filterStateLed" class="filter-state-led loading"></span><div class="filter-engine-copy"><b id="filterStateTitle">Filterlisten werden geladen</b><small id="filterStateDetail">Einfache Schutzregeln sind aktiv</small></div><button id="filterRefreshButton" class="filter-refresh-button" type="button" title="Filterlisten jetzt aktualisieren">↻ <span>Aktualisieren</span></button></div>
-        <div class="youtube-filter-note"><span class="youtube-mini-icon">▶</span><div><b>YouTube läuft normal</b><small>Der Werbe- und Trackerschutz wird auf YouTube ausgesetzt. Andere Webseiten werden weiter gefiltert.</small></div></div>
+        <div class="youtube-filter-note active"><span class="youtube-mini-icon">▶</span><div><b>YouTube-Filter aktiv</b><small>Aktive Filterlisten gelten auch für YouTube. Die Plattform ändert ihre Werbeauslieferung regelmäßig, daher können einzelne Anzeigen durchkommen.</small></div></div>
         <div class="protection-summary"><span class="protection-shield">◇</span><div><b id="adblockSiteStatus">Schutz für diese Seite</b><small id="adblockSiteHost">Keine Website geöffnet</small></div><label class="switch"><input id="siteProtectionToggle" type="checkbox" checked><span></span></label></div>
         <div class="protection-row"><div><b>Werbe- & Trackerschutz</b><small>Bekannte Werbe-/Tracker-Domains</small></div><label class="switch"><input id="globalProtectionToggle" type="checkbox" checked><span></span></label></div>
         <div class="protection-section">POP-UP-SCHUTZ</div>
@@ -170,7 +170,7 @@
         <div class="protection-row"><div><b>Werbe-Weiterleitungen blocken</b><small>Bekannte Werbe-/Tracker-Ziele</small></div><label class="switch"><input id="redirectProtectionToggle" type="checkbox" checked><span></span></label></div>
         <div class="protection-stats"><div><b id="siteBlockedCount">0</b><small>auf dieser Seite</small></div><div><b id="totalBlockedCount">0</b><small>insgesamt blockiert</small></div></div>
         <div id="protectionEvents" class="protection-events">0 Pop-ups · 0 Werbe-Weiterleitungen verhindert</div>
-        <div class="protection-footnote">YouTube wird vom Werbe- und Trackerschutz ausgenommen, damit Videos und Anzeigen normal laden. Der Schutz bleibt auf anderen Websites aktiv. Der Verlauf wird von dieser App nicht aufgezeichnet.</div>
+        <div class="protection-footnote">Filterlisten gelten auch für YouTube. Falls Werbung durchkommt, aktualisiere die Filterlisten und lade die Seite neu. Der Verlauf wird von dieser App nicht aufgezeichnet.</div>
       </section>
       <section class="floating-panel vpn-panel" id="vpnPanel" hidden aria-label="VPN-Verbindung">
         <div class="panel-heading"><div><small>NOVA BETA</small><h2>VPN-Verbindung</h2></div><button class="close-panel" data-close="vpnPanel" aria-label="Schließen">×</button></div>
@@ -249,12 +249,12 @@
       <button id="chooseSetupProfilePicture" class="history-action profile-picture-button" type="button">Profilbild auswählen</button>
       <form id="profileCreateForm" class="profile-gate-form">
         <div class="profile-edit-fields"><label>Vorname<input id="createFirstName" maxlength="32" autocomplete="given-name" required></label><label>Nachname<input id="createLastName" maxlength="32" autocomplete="family-name" required></label><label>Alter<input id="createAge" type="number" min="1" max="120" required></label></div>
-        <label class="profile-wide-field">Passwort<input id="createPassword" type="password" minlength="8" maxlength="1024" autocomplete="new-password" required placeholder="Mindestens 8 Zeichen"></label>
-        <label class="profile-wide-field">Passwort wiederholen<input id="createPasswordConfirm" type="password" minlength="8" maxlength="1024" autocomplete="new-password" required></label>
+        <label class="profile-wide-field">Passwort<div class="password-entry"><input id="createPassword" type="password" minlength="8" maxlength="1024" autocomplete="new-password" required placeholder="Mindestens 8 Zeichen"><button type="button" class="password-reveal" data-password-target="createPassword">Anzeigen</button></div></label>
+        <label class="profile-wide-field">Passwort wiederholen<div class="password-entry"><input id="createPasswordConfirm" type="password" minlength="8" maxlength="1024" autocomplete="new-password" required><button type="button" class="password-reveal" data-password-target="createPasswordConfirm">Anzeigen</button></div></label>
         <button class="profile-submit" type="submit">Profil erstellen und starten <span>↗</span></button>
       </form>
       <form id="profileLoginForm" class="profile-gate-form" hidden>
-        <label class="profile-wide-field">Passwort<input id="loginProfilePassword" type="password" maxlength="1024" autocomplete="current-password" required placeholder="Dein Profilpasswort"></label>
+        <label class="profile-wide-field">Passwort<div class="password-entry"><input id="loginProfilePassword" type="password" maxlength="1024" autocomplete="current-password" required placeholder="Dein Profilpasswort"><button type="button" class="password-reveal" data-password-target="loginProfilePassword">Anzeigen</button></div></label>
         <button class="profile-submit" type="submit">Anmelden und starten <span>↗</span></button>
       </form>
       <div id="profileStatus" class="profile-status" role="status" aria-live="polite"></div>
